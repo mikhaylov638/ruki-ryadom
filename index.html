@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <meta name="color-scheme" content="dark">
+  <title>Руки рядом — домашний SOS · Люблино</title>
+  <meta name="description" content="Сосед-мастер в Люблино: мелкий ремонт, сантехника, электрика, мебель и техника по фикс-цене. Цена до работы, оплата после проверки, чек самозанятого.">
+  <meta property="og:title" content="Руки рядом · Домашний SOS">
+  <meta property="og:description" content="Потекло. Заискрило. Отвалилось. Руки рядом.">
+  <meta property="og:type" content="website">
+  <!-- og:image указан относительным путём. После деплоя на домен замените его на абсолютный https:// URL, например https://example.ru/assets/og-image.png -->
+  <meta property="og:image" content="https://mikhaylov638.github.io/ruki-ryadom/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Руки рядом — Потекло. Заискрило. Отвалилось. Руки рядом. Мастер-сосед · Люблино">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Руки рядом · Домашний SOS">
+  <meta name="twitter:description" content="Потекло. Заискрило. Отвалилось. Руки рядом.">
+  <meta name="twitter:image" content="https://mikhaylov638.github.io/ruki-ryadom/assets/og-image.png">
+
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+
+  <!-- Локальные шрифты Inter и Manrope (вариативные, кириллица + латиница + ₽), без запросов к Google Fonts -->
+
+  <style>
+    /* Локальные шрифты */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('./assets/fonts/inter-cyrillic.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('./assets/fonts/inter-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('./assets/fonts/inter-latin-ext.woff2') format('woff2');
+      unicode-range: U+20BD;
+    }
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 600 800;
+      font-display: swap;
+      src: url('./assets/fonts/manrope-cyrillic.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 600 800;
+      font-display: swap;
+      src: url('./assets/fonts/manrope-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 600 800;
+      font-display: swap;
+      src: url('./assets/fonts/manrope-latin-ext.woff2') format('woff2');
+      unicode-range: U+20BD;
+    }
+
+    :root {
+      /* Фоны */
+      --bg:            #121110;
+      --bg-deep:       #0C0B0A;
+      --card:          #1C1A17;
+      --surface:       #25221E;
+      --surface-2:     #2E2A25;
+      --sheet:         #1F1C19;
+      --glass:         rgba(255, 244, 230, 0.035);
+      --glass-strong:  rgba(255, 244, 230, 0.065);
+
+      /* Бордеры */
+      --border:        #35302A;
+      --border-soft:   rgba(255, 240, 220, 0.075);
+      --hairline-top:  rgba(255, 244, 230, 0.11);
+      --border-leather:#B5713F;
+
+      /* Текст */
+      --text:          #F1ECE3;
+      --text-2:        #C9C0B2;
+      --muted:         #A39B8E;
+      --muted-2:       #8C8377;
+
+      /* Акценты */
+      --accent:        #E8A33D;
+      --accent-hover:  #F2B655;
+      --accent-press:  #D8942F;
+      --accent-soft:   rgba(232, 163, 61, 0.14);
+      --accent-glow:   rgba(232, 163, 61, 0.28);
+      --leather:       #B5713F;
+      --leather-deep:  #6E4526;
+      --on-accent:     #17130E;
+
+      /* SOS */
+      --sos-core:      #F4BC60;
+      --sos-base:      #E8A33D;
+      --sos-edge:      #D08A2A;
+      --sos-ring:      rgba(232, 163, 61, 0.45);
+      --sos-halo:      rgba(196, 112, 52, 0.22);
+      --on-sos:        #17130E;
+
+      /* Статусы */
+      --ok:            #7FB58A;
+      --focus:         #F2B655;
+
+      /* Тени */
+      --shadow-card:   0 1px 0 var(--hairline-top) inset, 0 24px 60px -20px rgba(0, 0, 0, 0.68), 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-sheet:  0 1px 0 var(--hairline-top) inset, 0 -20px 60px rgba(0, 0, 0, 0.58);
+      --shadow-btn:    0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sos:    0 1px 0 rgba(255, 255, 255, 0.36) inset, 0 -6px 14px rgba(120, 70, 10, 0.26) inset,
+                       0 10px 28px -6px rgba(232, 163, 61, 0.45), 0 2px 4px rgba(0, 0, 0, 0.42);
+      --shadow-toast:  0 12px 32px rgba(0, 0, 0, 0.52), 0 1px 0 var(--hairline-top) inset;
+      --shadow-logo:   0 10px 30px -8px rgba(0, 0, 0, 0.62), 0 0 0 6px rgba(181, 113, 63, 0.08), 0 0 48px rgba(232, 163, 61, 0.11);
+
+      /* Радиусы */
+      --r-xs: 8px;
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-xl: 28px;
+      --r-pill: 999px;
+
+      /* Шрифты */
+      --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-text:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(.22, 1, .36, 1);
+      --ease-in:     cubic-bezier(.55, 0, 1, .45);
+      --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+      --ease-soft:   cubic-bezier(.4, 0, .2, 1);
+
+      /* Размеры первого экрана */
+      --logo-w: 220px;
+      --sos-size:  156px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: 100%;
+      background: var(--bg-deep);
+      color-scheme: dark;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      background:
+        radial-gradient(120% 58% at 50% -10%, rgba(232, 163, 61, 0.08), transparent 62%),
+        radial-gradient(140% 100% at 50% 48%, var(--bg) 42%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.sheet-open {
+      overflow: hidden;
+    }
+
+    /* Тончайшее матовое зерно */
+    .noise {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.032;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Верхняя акцентная линия на мобилке */
+    .top-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--leather) 22%, var(--accent) 50%, var(--leather) 78%, transparent);
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Основной контейнер-карточка */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      min-height: 100svh;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        20px
+        max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+    }
+
+    /* Тонкий spotlight на карточке для десктопа */
+    .card-spotlight {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-soft);
+      background: radial-gradient(280px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(255, 244, 230, 0.045), transparent 70%);
+    }
+
+    /* Каскадное появление при открытии */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 460ms var(--ease-out),
+        transform 460ms var(--ease-out);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal-logo {
+      opacity: 0;
+      transform: scale(0.94);
+      transition:
+        opacity 700ms var(--ease-out),
+        transform 700ms var(--ease-out);
+      transition-delay: 140ms;
+    }
+
+    .reveal-sos {
+      opacity: 0;
+      transform: scale(0.86);
+      transition:
+        opacity 620ms var(--ease-out),
+        transform 620ms var(--ease-spring);
+      transition-delay: 540ms;
+    }
+
+    body.is-ready .reveal,
+    body.is-ready .reveal-logo,
+    body.is-ready .reveal-sos {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* 1. Бейдж «ДОМАШНИЙ SOS» */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .badge::before,
+    .badge::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border));
+    }
+
+    .badge::after {
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .badge-nfc {
+      width: 12px;
+      height: 12px;
+      color: var(--leather);
+      flex-shrink: 0;
+    }
+
+    /* 2. Логотип: руки и ключ без круга, прямо на тёмном фоне */
+    .logo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .logo-glow {
+      position: absolute;
+      width: min(340px, 96%);
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 52%, rgba(232, 163, 61, 0.11) 0%, rgba(181, 113, 63, 0.05) 42%, transparent 72%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 900ms var(--ease-out) 160ms;
+    }
+
+    body.is-ready .logo-glow {
+      opacity: 1;
+    }
+
+    .logo-btn {
+      position: relative;
+      width: var(--logo-w);
+      max-width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 240ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .logo-btn.is-passing {
+      animation: keyPass 520ms var(--ease-spring);
+    }
+
+    .logo-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      /* деликатное тёплое свечение по контуру линий */
+      filter:
+        drop-shadow(0 0 1px rgba(241, 236, 227, 0.10))
+        drop-shadow(0 6px 14px rgba(232, 163, 61, 0.16))
+        drop-shadow(0 0 26px rgba(181, 113, 63, 0.10));
+    }
+
+    /* 3. Название */
+    .brand-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 32px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* 4. Слоган */
+    .slogan {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      letter-spacing: -0.005em;
+      color: var(--text);
+    }
+
+    .slogan {
+      white-space: normal;
+      text-wrap: balance;
+      font-size: clamp(13.5px, 3.8vw, 15.5px);
+      max-width: 100%;
+    }
+    .slogan-accent {
+      white-space: nowrap;
+    }
+
+    .slogan-accent {
+      color: var(--text);
+      white-space: nowrap;
+      transition: color 420ms var(--ease-out) 550ms;
+    }
+
+    body.is-ready .slogan-accent {
+      color: var(--accent);
+    }
+
+    /* 5. Подпись */
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--muted);
+    }
+
+    /* 6. Строка доверия */
+    .trust-line {
+      margin: 0 0 22px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0.005em;
+      color: var(--text-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 6px;
+    }
+
+    .trust-line {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .trust-row {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .trust-dot {
+      color: var(--leather);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    /* 7. Главная кнопка SOS */
+    .sos-stage {
+      position: relative;
+      width: var(--sos-size);
+      height: var(--sos-size);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sos-halo {
+      position: absolute;
+      width: 162%;
+      height: 162%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sos-halo) 0%, rgba(232, 163, 61, 0.08) 46%, transparent 72%);
+      pointer-events: none;
+      will-change: opacity, transform;
+      animation: haloPulse 3.6s ease-in-out infinite;
+    }
+
+    .sos-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--sos-ring);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: sosRadar 3.6s cubic-bezier(.2, .6, .3, 1) infinite;
+    }
+
+    .sos-ring--2 {
+      animation-delay: 1.8s;
+    }
+
+    .sos-burst {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sos-burst.is-bursting {
+      animation: sosBurst 600ms var(--ease-out) forwards;
+    }
+
+    .sos-btn {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 50%;
+      padding: 0;
+      cursor: pointer;
+      color: var(--on-sos);
+      background: radial-gradient(circle at 50% 30%, var(--sos-core) 0%, var(--sos-base) 56%, var(--sos-edge) 100%);
+      box-shadow: var(--shadow-sos);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+      will-change: transform;
+      animation: sosBreathe 3.6s ease-in-out infinite;
+      transition: transform 280ms var(--ease-spring), filter 200ms var(--ease-soft);
+    }
+
+    /* Внутренний металлический кант */
+    .sos-btn::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 244, 230, 0.36);
+      pointer-events: none;
+    }
+
+    /* Cursor spotlight на кнопке SOS */
+    .sos-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-soft);
+      background: radial-gradient(circle 72px at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), transparent 72%);
+      mix-blend-mode: soft-light;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sos-btn:hover {
+        filter: brightness(1.05);
+      }
+      .sos-btn:hover .sos-glare {
+        opacity: 1;
+      }
+    }
+
+    .sos-btn:active {
+      animation: none;
+      transform: scale(0.94);
+      transition: transform 90ms var(--ease-soft);
+    }
+
+    .sos-btn.is-rebound {
+      animation: sosRebound 420ms var(--ease-spring);
+    }
+
+    .sos-label {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 40px;
+      letter-spacing: 0.04em;
+      color: var(--on-sos);
+      text-shadow: 0 1px 0 rgba(255, 244, 230, 0.25);
+    }
+
+    .sos-sub {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-text);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 14px;
+      letter-spacing: 0.02em;
+      color: rgba(23, 19, 14, 0.78);
+    }
+
+    /* Пауза бесконечных анимаций при открытой шторке или скрытой вкладке */
+    body.sheet-open .sos-btn,
+    body.sheet-open .sos-ring,
+    body.sheet-open .sos-halo,
+    body.is-hidden .sos-btn,
+    body.is-hidden .sos-ring,
+    body.is-hidden .sos-halo {
+      animation-play-state: paused !important;
+    }
+
+    /* 8. Ряд мессенджеров Telegram + MAX */
+    .messengers {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-msg {
+      position: relative;
+      height: 50px;
+      padding: 0 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-text);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition:
+        background-color 180ms var(--ease-soft),
+        border-color 180ms var(--ease-soft),
+        transform 260ms var(--ease-spring);
+    }
+
+    .btn-msg--tg {
+      border-color: rgba(232, 163, 61, 0.28);
+    }
+
+    .btn-msg--tg .btn-icon {
+      color: var(--accent);
+    }
+
+    .btn-msg--max .btn-icon {
+      color: var(--text-2);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-msg:hover {
+        background: var(--surface-2);
+        border-color: rgba(232, 163, 61, 0.42);
+      }
+      .btn-msg--max:hover {
+        border-color: rgba(255, 240, 220, 0.18);
+      }
+    }
+
+    .btn-msg:active {
+      transform: scale(0.97);
+      transition: transform 100ms var(--ease-soft);
+    }
+
+    .btn-msg.is-shaking {
+      animation: maxShake 360ms var(--ease-soft);
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* 9. Стеклянная панель триггеров */
+    .dock {
+      width: 100%;
+      height: 48px;
+      border-radius: var(--r-md);
+      background: var(--glass);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(18px) saturate(120%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      box-shadow: 0 1px 0 var(--hairline-top) inset;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: stretch;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .dock-item {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-text);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 16px;
+      text-decoration: none;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color 180ms var(--ease-soft),
+        color 180ms var(--ease-soft),
+        transform 220ms var(--ease-spring);
+    }
+
+    .dock-item + .dock-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+
+    .dock-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 180ms var(--ease-soft);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dock-item:hover {
+        background: var(--glass-strong);
+        color: var(--text);
+      }
+      .dock-item:hover .dock-icon {
+        color: var(--accent);
+      }
+    }
+
+    .dock-item:active {
+      background: var(--glass-strong);
+      color: var(--text);
+      transform: scale(0.97);
+    }
+
+    .dock-item:active .dock-icon {
+      color: var(--accent);
+    }
+
+    /* 10. Подвал */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+
+    .footer-handle {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 10px;
+      /* Тач-зона 44px без роста подвала: лишняя высота компенсируется отрицательными полями */
+      margin: -14px -4px;
+      border-radius: var(--r-xs);
+      cursor: pointer;
+      transition: color 180ms var(--ease-soft);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-handle:hover {
+        color: var(--text-2);
+      }
+    }
+
+    .footer-review-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-review-wrap[hidden] {
+      display: none;
+    }
+
+    .footer-review {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 2px;
+      transition: color 180ms var(--ease-soft);
+    }
+
+    .footer-review:hover {
+      color: var(--accent);
+    }
+
+    /* Видимый фокус клавиатуры */
+    :focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+    }
+
+    .sos-btn:focus-visible {
+      box-shadow: var(--shadow-sos), 0 0 0 3px var(--bg), 0 0 0 5px var(--focus);
+    }
+
+    /* Десктоп и планшет >= 600px: плавающая карточка */
+    @media (min-width: 600px) {
+      body {
+        padding: 28px 20px;
+      }
+
+      .top-hairline {
+        display: none;
+      }
+
+      .card {
+        min-height: auto;
+        width: 400px;
+        padding: 32px 28px 24px;
+        border-radius: var(--r-lg);
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--leather) 20%, var(--accent) 50%, var(--leather) 80%, transparent);
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .card:hover .card-spotlight {
+        opacity: 1;
+      }
+    }
+
+    /* Компактные экраны (375x667, 360x640): гарантируем 0 скролла */
+    @media (max-height: 700px) {
+      :root {
+        --logo-w: 196px;
+        --sos-size:  140px;
+      }
+      .badge { margin-bottom: 10px; }
+      .logo-stage { margin-bottom: 12px; }
+      .brand-title { font-size: 26px; line-height: 30px; }
+      .trust-line { margin-bottom: 18px; }
+      .sos-stage { margin-bottom: 18px; }
+      .sos-label { font-size: 36px; line-height: 36px; }
+      .dock { margin-bottom: 12px; }
+    }
+
+    @media (max-height: 600px) {
+      :root {
+        --logo-w: 176px;
+        --sos-size:  132px;
+      }
+      .trust-line { margin-bottom: 14px; }
+      .sos-stage { margin-bottom: 14px; }
+      .sos-label { font-size: 34px; line-height: 34px; }
+    }
+
+    /* Мобильный hero: композиция чуть выше центра, без проседания вниз */
+    @media (max-width: 599px) {
+      .card {
+        padding-top: max(6px, env(safe-area-inset-top));
+        padding-bottom: max(44px, calc(env(safe-area-inset-bottom) + 32px));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .slogan { letter-spacing: -0.012em; }
+    }
+
+    @media (max-width: 359px) {
+      .card { padding-left: 14px; padding-right: 14px; }
+      .slogan { font-size: 15px; line-height: 21px; white-space: normal; }
+      .dock-item { font-size: 12px; gap: 4px; }
+    }
+
+    /* ================= ШТОРКИ / МОДАЛКИ ================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 7, 6, 0.64);
+      backdrop-filter: blur(10px) saturate(110%);
+      -webkit-backdrop-filter: blur(10px) saturate(110%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 260ms var(--ease-soft), visibility 0ms linear 260ms;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 280ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .sheet {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88svh;
+      background: var(--sheet);
+      border-top: 1px solid var(--border-soft);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      box-shadow: var(--shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(100%);
+      transition: transform 440ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .sheet-backdrop.is-open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-backdrop.is-closing .sheet {
+      transform: translateY(100%);
+      transition: transform 280ms var(--ease-in);
+    }
+
+    .sheet.is-dragging {
+      transition: none !important;
+    }
+
+    .sheet-handle-zone {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 240, 220, 0.22);
+    }
+
+    .sheet-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      padding: 8px 20px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sheet);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease-soft);
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .sheet-header.is-scrolled {
+      border-bottom-color: var(--border-soft);
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .sheet-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    .sheet-close {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin: -6px -8px 0 0;
+      border: 1px solid var(--border-soft);
+      border-radius: 50%;
+      background: var(--glass-strong);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-soft), color 160ms var(--ease-soft), transform 200ms var(--ease-spring);
+    }
+
+
+    .sheet-close:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .sheet-close:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-body {
+      padding: 4px 20px 28px;
+      scroll-padding-top: 12px;
+      scroll-padding-bottom: 28px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      flex: 1 1 auto;
+    }
+
+    /* Мягкое растворение контента у краёв прокрутки (Прайс, Как работаю) */
+    .sheet-body--fade {
+      --fade-top: 0px;
+      --fade-bottom: 0px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+      transition: none;
+    }
+
+    /* Верх не растворяем: при прокрутке верхняя строка прайса должна читаться целиком под шапкой */
+    .sheet-body--fade.fade-top { --fade-top: 0px; }
+    .sheet-body--fade.fade-bottom { --fade-bottom: 36px; padding-bottom: 40px; }
+
+    /* Каскад контента внутри шторки */
+    .sheet-stagger > * {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+    }
+
+    .sheet-backdrop.is-open .sheet-stagger > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .sheet-backdrop.is-open .sheet-stagger > *:nth-child(1) { transition-delay: 60ms; }
+    .sheet-backdrop.is-open .sheet-stagger > *:nth-child(2) { transition-delay: 100ms; }
+    .sheet-backdrop.is-open .sheet-stagger > *:nth-child(3) { transition-delay: 140ms; }
+    .sheet-backdrop.is-open .sheet-stagger > *:nth-child(4) { transition-delay: 180ms; }
+    .sheet-backdrop.is-open .sheet-stagger > *:nth-child(5) { transition-delay: 220ms; }
+
+    .sheet-footer {
+      position: relative;
+      z-index: 4;
+      padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(31, 28, 25, 0) 0%, var(--sheet) 26%);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Низкие экраны (360x640 и ниже): компактная SOS-шторка, чтобы превью сообщения
+       было видно целиком над закреплёнными кнопками уже при открытии */
+    @media (max-height: 700px) {
+      #sheet-sos .sheet-handle-zone { padding: 8px 0 2px; }
+      #sheet-sos .sheet-header { padding-top: 4px; padding-bottom: 8px; }
+      #sheet-sos .sheet-body { padding-top: 2px; padding-bottom: 16px; }
+      #sheet-sos .chips { gap: 6px; margin-bottom: 10px; }
+      #sheet-sos .chip { height: 38px; }
+      #sheet-sos .field-group { margin-bottom: 8px; }
+      #sheet-sos .field-textarea { min-height: 54px; padding: 9px 12px; }
+      #sheet-sos .field-hint { margin-top: 4px; }
+      #sheet-sos .sos-preview { padding: 8px 12px; }
+      #sheet-sos .sheet-footer { padding-top: 10px; gap: 8px; }
+    }
+
+    /* Десктоп-модалка >= 600px */
+    @media (min-width: 600px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .sheet {
+        width: 420px;
+        max-height: 84vh;
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        box-shadow: var(--shadow-card);
+        transform: translateY(10px) scale(0.96);
+        opacity: 0;
+        transition: transform 340ms var(--ease-out), opacity 260ms var(--ease-out);
+      }
+
+      .sheet-backdrop.is-open .sheet {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .sheet-backdrop.is-closing .sheet {
+        transform: translateY(6px) scale(0.97);
+        opacity: 0;
+        transition: transform 200ms var(--ease-in), opacity 200ms var(--ease-in);
+      }
+
+      .sheet-handle-zone {
+        display: none;
+      }
+
+      .sheet-header {
+        padding-top: 20px;
+      }
+    }
+
+    /* Кнопки внутри шторок */
+    .btn-primary {
+      position: relative;
+      width: 100%;
+      height: 52px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: var(--r-md);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-text);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 8px 20px -8px rgba(232, 163, 61, 0.5);
+      transition: background-color 180ms var(--ease-soft), transform 240ms var(--ease-spring);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.25) 50%, transparent 64%);
+      transform: translateX(-125%);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .btn-primary:hover::after {
+        animation: glareSweep 850ms var(--ease-out) forwards;
+      }
+    }
+
+    .btn-primary:active {
+      background: var(--accent-press);
+      transform: scale(0.975);
+      transition: transform 90ms var(--ease-soft);
+    }
+
+    .btn-secondary-full {
+      width: 100%;
+      height: 48px;
+    }
+
+    .sheet-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ================= SOS-ШТОРКА ================= */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: var(--font-text);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition:
+        background-color 180ms var(--ease-soft),
+        border-color 180ms var(--ease-soft),
+        color 180ms var(--ease-soft),
+        transform 220ms var(--ease-spring);
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip-ico {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 180ms var(--ease-soft);
+    }
+
+    .chip-check {
+      width: 0;
+      height: 14px;
+      opacity: 0;
+      transform: scale(0.6);
+      color: var(--accent);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: width 180ms var(--ease-out), opacity 180ms var(--ease-out), transform 200ms var(--ease-spring);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chip[aria-pressed="true"] .chip-ico {
+      display: none;
+    }
+
+    .chip[aria-pressed="true"] .chip-check {
+      width: 14px;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 20px;
+      resize: none;
+      transition: border-color 180ms var(--ease-soft), box-shadow 180ms var(--ease-soft);
+    }
+
+    .field-textarea::placeholder {
+      color: var(--muted-2);
+    }
+
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-hint {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+    }
+
+    /* Живой предпросмотр собираемого сообщения */
+    .sos-preview {
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      background: var(--glass);
+      border: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .sos-preview-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sos-preview-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-2);
+      word-break: break-word;
+    }
+
+    /* ================= ШТОРКА «ФИКС-ПРАЙС» ================= */
+    .tabs-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 4px;
+      height: 44px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .tabs-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(232, 163, 61, 0.28);
+      pointer-events: none;
+      transition: transform 320ms var(--ease-spring), width 320ms var(--ease-spring);
+      will-change: transform, width;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      border-radius: var(--r-pill);
+      font-family: var(--font-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 16px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: color 200ms var(--ease-soft);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--on-accent);
+    }
+
+    .price-panel {
+      transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .price-panel.is-switching-out-left {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+
+    .price-panel.is-switching-out-right {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+
+    .price-tab-note {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+
+    .price-item {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .price-item:last-child {
+      border-bottom: 0;
+    }
+
+    /* Строка прайса — кнопка: открывает SOS с уже подставленной услугой и ценой */
+    .price-row {
+      width: calc(100% + 16px);
+      margin: 0 -8px;
+      min-height: 44px;
+      padding: 10px 8px;
+      border: 0;
+      border-radius: var(--r-sm);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 160ms var(--ease-soft);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .price-row:hover {
+        background: var(--glass-strong);
+      }
+
+      .price-row:hover .price-arrow {
+        color: var(--accent);
+        transform: translateX(2px);
+      }
+    }
+
+    .price-row:active {
+      background: var(--accent-soft);
+    }
+
+    .price-row:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus);
+    }
+
+    .price-side {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .price-arrow {
+      display: inline-block;
+      font-family: var(--font-text);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 20px;
+      color: var(--muted);
+      transition: color 160ms var(--ease-soft), transform 180ms var(--ease-out);
+    }
+
+    .price-name {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .price-val {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-main {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .price-sub {
+      display: block;
+      margin-top: 1px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Честная плашка про минимальный заказ — сразу под табами */
+    .price-note {
+      margin: 0 0 12px;
+      padding: 10px 12px 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(232, 163, 61, 0.24);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .price-note-ico {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .conditions-card {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--glass);
+      border: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .conditions-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-2);
+    }
+
+    .conditions-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .conditions-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--leather);
+    }
+
+    .neighbor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: var(--r-xs);
+      background: var(--accent-soft);
+      border: 1px solid rgba(232, 163, 61, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ================= ШТОРКА «КАК РАБОТАЮ» ================= */
+    .timeline {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
+    .step {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      padding-bottom: 16px;
+      text-align: left;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-rail {
+      position: relative;
+      width: 24px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid rgba(232, 163, 61, 0.45);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .step:not(:last-child) .step-rail::after {
+      content: "";
+      width: 1px;
+      flex: 1 1 auto;
+      margin-top: 4px;
+      background: var(--border);
+    }
+
+    .step-title {
+      margin: 1px 0 2px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+      letter-spacing: -0.005em;
+      color: var(--text);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fact-card {
+      padding: 11px 12px;
+      border-radius: var(--r-sm);
+      background: var(--glass);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--text-2);
+      text-align: left;
+    }
+
+    .fact-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .fact-ico {
+      width: 16px;
+      height: 16px;
+      color: var(--leather);
+      flex-shrink: 0;
+    }
+
+    .footnote {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .not-taken {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 244, 230, 0.02);
+      border: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .not-taken-title {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .not-taken-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+
+    /* ================= ТОСТ ================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 55;
+      max-width: calc(100vw - 32px);
+      width: max-content;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: rgba(37, 34, 30, 0.9);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-toast);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px) scale(0.98);
+      transition: opacity 220ms var(--ease-in), transform 220ms var(--ease-in);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+      transition: opacity 320ms var(--ease-spring), transform 320ms var(--ease-spring);
+    }
+
+    .toast-ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ok);
+    }
+
+    .toast-ico--info {
+      color: var(--accent);
+    }
+
+    .toast-action {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 2px 4px;
+      border-radius: var(--r-xs);
+    }
+
+    .toast-action:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes sosBreathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.018); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.98); }
+      50%      { opacity: 1;    transform: scale(1.04); }
+    }
+
+    @keyframes sosRadar {
+      0%   { transform: scale(1);    opacity: 0.52; }
+      100% { transform: scale(1.46); opacity: 0; }
+    }
+
+    @keyframes sosBurst {
+      0%   { transform: scale(1);   opacity: 0.72; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    @keyframes sosRebound {
+      0%   { transform: scale(0.94); }
+      60%  { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes glareSweep {
+      0%   { transform: translateX(-125%); }
+      100% { transform: translateX(125%); }
+    }
+
+    @keyframes keyPass {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(0.985) rotate(-1.5deg); }
+      70%  { transform: scale(1.005) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes maxShake {
+      0%, 100% { transform: translateX(0); }
+      22%      { transform: translateX(-3px); }
+      48%      { transform: translateX(3px); }
+      74%      { transform: translateX(-2px); }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 120ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      .sos-ring, .sos-halo, .sos-burst {
+        display: none !important;
+      }
+      .reveal, .reveal-logo, .reveal-sos {
+        transform: none !important;
+      }
+      .sheet {
+        transform: none !important;
+        opacity: 0;
+      }
+      .sheet-backdrop.is-open .sheet {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Матовое зерно поверхности -->
+  <svg class="noise" aria-hidden="true">
+    <filter id="noise-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise-filter)"/>
+  </svg>
+
+  <div class="top-hairline" aria-hidden="true"></div>
+
+  <main class="card" id="card">
+    <div class="card-spotlight" aria-hidden="true"></div>
+
+    <!-- 1. Бейдж -->
+    <div class="badge reveal" style="--delay: 80ms">
+      <span>ДОМАШНЯЯ ПОМОЩЬ</span>
+    </div>
+
+    <!-- 2. Логотип: руки передают ключ (без круга) -->
+    <div class="logo-stage">
+      <div class="logo-glow" aria-hidden="true"></div>
+      <button type="button" class="logo-btn reveal-logo" id="logoBtn" aria-label="Руки рядом — логотип">
+        <img
+          class="logo-img"
+          src="./assets/logo-hands-light-2x.png"
+          srcset="./assets/logo-hands-light-2x.png 880w, ./assets/logo-hands-light.png 896w"
+          sizes="(max-height: 600px) 176px, (max-height: 700px) 196px, 220px"
+          width="896"
+          height="325"
+          alt="Руки рядом: две руки передают гаечный ключ"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </button>
+    </div>
+
+    <!-- 3. Название -->
+    <h1 class="brand-title reveal" style="--delay: 280ms">Руки рядом</h1>
+
+    <!-- 4. Слоган -->
+    <p class="slogan reveal" style="--delay: 350ms">
+      Потекло. Заискрило. Отвалилось. <span class="slogan-accent">Руки рядом.</span>
+    </p>
+
+    <!-- 5. Подпись -->
+    <p class="subtitle reveal" style="--delay: 420ms">Евгений · сосед-мастер в Люблино</p>
+
+    <!-- 6. Строка доверия: две логические строки, разделители только внутри строки -->
+    <div class="trust-line reveal" style="--delay: 470ms">
+      <p class="trust-row">
+        <span>Цена до работы</span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span>Оплата после проверки</span>
+      </p>
+      <p class="trust-row"><span>Чек самозанятого</span></p>
+    </div>
+
+    <!-- 7. Большая кнопка SOS -->
+    <div class="sos-stage reveal-sos">
+      <div class="sos-halo" aria-hidden="true"></div>
+      <div class="sos-ring" aria-hidden="true"></div>
+      <div class="sos-ring sos-ring--2" aria-hidden="true"></div>
+      <div class="sos-burst" id="sosBurst" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="sos-btn"
+        id="sosBtn"
+        aria-haspopup="dialog"
+        aria-controls="sheet-sos"
+        aria-label="Открыть домашний SOS: выбрать, что случилось"
+      >
+        <span class="sos-glare" aria-hidden="true"></span>
+        <span class="sos-label">SOS</span>
+        <span class="sos-sub">Вызвать мастера</span>
+      </button>
+    </div>
+
+    <!-- 8. Мессенджеры: Telegram + MAX -->
+    <div class="messengers reveal" style="--delay: 680ms">
+      <a class="btn-msg btn-msg--tg" id="tgMainBtn" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/>
+        </svg>
+        <span>Telegram</span>
+      </a>
+      <button type="button" class="btn-msg btn-msg--max" data-max-trigger>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5c4.7 0 8.5 3.5 8.5 8s-3.8 8-8.5 8c-1.4 0-2.8-.3-4-.9L4 20l1.2-3.4A7.6 7.6 0 0 1 3.5 11.5c0-4.5 3.8-8 8.5-8Z"/>
+          <path d="M8.5 14V9.3l3.5 3 3.5-3V14"/>
+        </svg>
+        <span>MAX</span>
+      </button>
+    </div>
+
+    <!-- 9. Стеклянная панель триггеров -->
+    <nav class="dock reveal" style="--delay: 760ms" aria-label="Разделы визитки">
+      <button type="button" class="dock-item" data-open-sheet="sheet-price" aria-haspopup="dialog" aria-controls="sheet-price">
+        <svg class="dock-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.8 3.2H5.2a2 2 0 0 0-2 2v5.6a1.6 1.6 0 0 0 .5 1.1l5.6 5.6a1.6 1.6 0 0 0 2.3 0l4.9-4.9a1.6 1.6 0 0 0 0-2.3l-5.6-5.6a1.6 1.6 0 0 0-1.1-.5Z"/>
+          <circle cx="6.8" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Прайс</span>
+      </button>
+      <button type="button" class="dock-item" data-open-sheet="sheet-how" aria-haspopup="dialog" aria-controls="sheet-how">
+        <svg class="dock-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.2 6.2 5.6 7.6 8 5"/>
+          <path d="M10.5 6.4h5.3"/>
+          <path d="M4.2 10.6l1.4 1.4 2.4-2.6"/>
+          <path d="M10.5 10.8h5.3"/>
+          <path d="M4.2 15l1.4 1.4 2.4-2.6"/>
+          <path d="M10.5 15.2h5.3"/>
+        </svg>
+        <span>Как работаю</span>
+      </button>
+      <a class="dock-item" id="vcardBtn" href="./ruki-ryadom.vcf" download="Руки-рядом.vcf" aria-label="Сохранить контакт">
+        <svg class="dock-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.5v8.8"/>
+          <path d="M6.8 9.4 10 12.6l3.2-3.2"/>
+          <path d="M4 13.8v1.6a1.4 1.4 0 0 0 1.4 1.4h9.2a1.4 1.4 0 0 0 1.4-1.4v-1.6"/>
+        </svg>
+        <span>Контакт</span>
+      </a>
+    </nav>
+
+    <!-- 10. Подвал -->
+    <footer class="footer reveal" style="--delay: 820ms">
+      <button type="button" class="footer-handle" id="copyHandleBtn" title="Скопировать ник">@ruki_ryadom</button>
+      <span class="footer-review-wrap" id="reviewWrap" hidden>
+        <span aria-hidden="true">·</span>
+        <a class="footer-review" id="reviewLink" href="#" target="_blank" rel="noopener">Оставить отзыв</a>
+      </span>
+    </footer>
+  </main>
+
+  <!-- ================= ШТОРКА 1: SOS ================= -->
+  <div class="sheet-backdrop" id="sheet-sos" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+      <div class="sheet-handle-zone" data-sheet-drag><div class="sheet-handle"></div></div>
+      <header class="sheet-header" data-sheet-drag>
+        <div>
+          <h2 class="sheet-title" id="sos-title">Что случилось?</h2>
+          <p class="sheet-subtitle">Отметьте одно или несколько. Отвечу и назову цену до выезда.</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sheet-body sheet-stagger">
+        <div class="chips" role="group" aria-label="Сценарии проблемы">
+          <button type="button" class="chip" data-sos-tag="Потекло" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <svg class="chip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2S3.8 7 3.8 10a4.2 4.2 0 1 0 8.4 0C12.2 7 8 2.2 8 2.2Z"/></svg>
+            <span>Потекло</span>
+          </button>
+          <button type="button" class="chip" data-sos-tag="Заискрило" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <svg class="chip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8 4 9h4l-1.2 5.2L12 7H8l1.2-5.2Z"/></svg>
+            <span>Заискрило</span>
+          </button>
+          <button type="button" class="chip" data-sos-tag="Отвалилось" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <svg class="chip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7a3.2 3.2 0 0 0-3.7 4.4L3 11.2a1.4 1.4 0 1 0 2 2l4.1-4.1a3.2 3.2 0 0 0 4.4-3.7l-1.8 1.8-1.9-.6-.6-1.9 1.6-2Z"/></svg>
+            <span>Отвалилось</span>
+          </button>
+          <button type="button" class="chip" data-sos-tag="Мебель" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <span>Мебель</span>
+          </button>
+          <button type="button" class="chip" data-sos-tag="Техника" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <span>Техника</span>
+          </button>
+          <button type="button" class="chip" data-sos-tag="Другое" aria-pressed="false">
+            <svg class="chip-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4 5.7 10.3 11.2 4.2"/></svg>
+            <span>Другое</span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <textarea
+            class="field-textarea"
+            id="sosComment"
+            rows="2"
+            maxlength="280"
+            placeholder="Что именно? Можно коротко"
+            aria-label="Что именно? Можно коротко"
+          ></textarea>
+          <p class="field-hint">Фото удобнее прислать прямо в чат.</p>
+        </div>
+
+        <div class="sos-preview" aria-live="polite">
+          <div class="sos-preview-label">Так уйдёт сообщение</div>
+          <p class="sos-preview-text" id="sosPreviewText">Здравствуйте! Нужна помощь по дому.</p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <a class="btn-primary" id="sosTgBtn" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/>
+          </svg>
+          <span>Написать в Telegram</span>
+        </a>
+        <button type="button" class="btn-msg btn-msg--max btn-secondary-full" data-max-trigger>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5c4.7 0 8.5 3.5 8.5 8s-3.8 8-8.5 8c-1.4 0-2.8-.3-4-.9L4 20l1.2-3.4A7.6 7.6 0 0 1 3.5 11.5c0-4.5 3.8-8 8.5-8Z"/>
+            <path d="M8.5 14V9.3l3.5 3 3.5-3V14"/>
+          </svg>
+          <span>MAX</span>
+        </button>
+        <p class="sheet-note">Напишите в Telegram — отвечу и назову цену.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================= ШТОРКА 2: ФИКС-ПРАЙС ================= -->
+  <div class="sheet-backdrop" id="sheet-price" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="price-title">
+      <div class="sheet-handle-zone" data-sheet-drag><div class="sheet-handle"></div></div>
+      <header class="sheet-header" data-sheet-drag>
+        <div>
+          <h2 class="sheet-title" id="price-title">Фикс-прайс</h2>
+          <p class="sheet-subtitle">Цены за типовую работу. Если по фото задача другая, назову цену до выезда.</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sheet-body sheet-stagger sheet-body--fade" id="priceScrollBody">
+        <p class="price-note">
+          <svg class="price-note-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.8"/>
+            <path d="M9 5.6v4"/>
+            <circle cx="9" cy="12.3" r="0.6" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Минимальный заказ — 500 ₽ (идёт в счёт оплаты). Позиции по 300–400 ₽ указаны за 1 шт. — удобно, если точек несколько или это доплата к другой работе.</span>
+        </p>
+
+        <div class="tabs-wrap" role="tablist" aria-label="Категории прайса" id="priceTablist">
+          <div class="tabs-pill" id="tabsPill" aria-hidden="true"></div>
+          <button type="button" class="tab-btn" role="tab" id="tab-furniture" aria-selected="true" aria-controls="pricePanel" data-tab="furniture">Мебель</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-plumbing" aria-selected="false" aria-controls="pricePanel" data-tab="plumbing">Сантехника</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-electric" aria-selected="false" aria-controls="pricePanel" data-tab="electric">Электрика</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-tech" aria-selected="false" aria-controls="pricePanel" data-tab="tech">Техника</button>
+        </div>
+
+        <div class="price-panel" id="pricePanel" role="tabpanel" aria-labelledby="tab-furniture">
+          <p class="price-tab-note" id="priceTabNote"></p>
+          <ul class="price-list" id="priceList"></ul>
+        </div>
+
+        <div class="conditions-card">
+          <ul class="conditions-list">
+            <li>«Соседский визит»: до 2 мелких работ за один заезд, сумма минус 10%.</li>
+            <li>Материалы ваши или мои, оплачиваются отдельно.</li>
+          </ul>
+          <div class="neighbor-pill">Соседский визит −10%</div>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <a class="btn-primary" id="priceTgBtn" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/>
+          </svg>
+          <span>Спросить цену по фото</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================= ШТОРКА 3: КАК РАБОТАЮ ================= -->
+  <div class="sheet-backdrop" id="sheet-how" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="sheet-handle-zone" data-sheet-drag><div class="sheet-handle"></div></div>
+      <header class="sheet-header" data-sheet-drag>
+        <div>
+          <h2 class="sheet-title" id="how-title">Как работаю</h2>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sheet-body sheet-stagger sheet-body--fade">
+        <ol class="timeline">
+          <li class="step">
+            <div class="step-rail"><span class="step-num">1</span></div>
+            <div>
+              <h3 class="step-title">Пишете, что случилось.</h3>
+              <p class="step-desc">Пара слов или фото в Telegram.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-rail"><span class="step-num">2</span></div>
+            <div>
+              <h3 class="step-title">Называю цену до выезда.</h3>
+              <p class="step-desc">Когда задача понятна по фото или описанию.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-rail"><span class="step-num">3</span></div>
+            <div>
+              <h3 class="step-title">Приезжаю и делаю.</h3>
+              <p class="step-desc">Со своим инструментом, аккуратно, пыль уберу.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-rail"><span class="step-num">4</span></div>
+            <div>
+              <h3 class="step-title">Проверяете результат.</h3>
+              <p class="step-desc">Смотрим вместе, всё ли так.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-rail"><span class="step-num">5</span></div>
+            <div>
+              <h3 class="step-title">Оплата и чек.</h3>
+              <p class="step-desc">Платите после проверки, я присылаю чек самозанятого.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="facts-grid">
+          <div class="fact-card">
+            <svg class="fact-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.6 2.8H4.6a1.8 1.8 0 0 0-1.8 1.8v5a1.5 1.5 0 0 0 .4 1l5 5a1.5 1.5 0 0 0 2.1 0l4.3-4.3a1.5 1.5 0 0 0 0-2.1l-5-5a1.5 1.5 0 0 0-1-.4Z"/>
+              <circle cx="6.2" cy="6.2" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Цена до работы</span>
+          </div>
+          <div class="fact-card">
+            <svg class="fact-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="6.8"/>
+              <path d="M6.2 9.2 8.1 11.1 12 7"/>
+            </svg>
+            <span>Оплата после проверки</span>
+          </div>
+          <div class="fact-card">
+            <svg class="fact-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 2.8h9v12.4l-2.2-1.3-2.3 1.3-2.3-1.3-2.2 1.3V2.8Z"/>
+              <path d="M7 6.5h4M7 9.5h4"/>
+            </svg>
+            <span>Чек самозанятого</span>
+          </div>
+          <div class="fact-card">
+            <svg class="fact-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 2.5 14.5 4.8v4.1c0 3.4-2.3 5.7-5.5 6.8-3.2-1.1-5.5-3.4-5.5-6.8V4.8L9 2.5Z"/>
+              <path d="M6.6 9.1 8.3 10.8 11.6 7.3"/>
+            </svg>
+            <span>Гарантия на мою работу*</span>
+          </div>
+          <div class="fact-card fact-card--wide">
+            <svg class="fact-ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 15.5s5-4.4 5-8.2a5 5 0 1 0-10 0c0 3.8 5 8.2 5 8.2Z"/>
+              <circle cx="9" cy="7.3" r="1.6"/>
+            </svg>
+            <span>Выезд на мото по Люблино и соседним домам</span>
+          </div>
+        </div>
+
+        <p class="footnote">*Гарантия распространяется на мою работу при нормальной эксплуатации. На старые трубы и материалы с браком не распространяется.</p>
+
+        <div class="not-taken">
+          <h3 class="not-taken-title">За что пока не берусь</h3>
+          <p class="not-taken-text">Плитку, гипсокартон, ламинат под ключ, электрощит, стояки, ремонт стиральных машин с разбором.</p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <a class="btn-primary" id="howTgBtn" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/>
+          </svg>
+          <span>Написать в Telegram</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="toast-ico" id="toastIco" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="9" r="7"/>
+      <path d="M6.2 9.2 8.1 11.1 12 7"/>
+    </svg>
+    <span id="toastText"></span>
+    <a class="toast-action" id="toastAction" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener" hidden>Telegram</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       КОНФИГ ВИЗИТКИ — заполните нужные поля в одну строку, когда появятся
+       ===================================================================== */
+    const CONFIG = {
+      telegramHandle: 'ruki_ryadom', // Ник в Telegram без @
+      maxUrl: '',                    // Ссылка на чат/профиль MAX (пока пусто — работает заглушка с тостом)
+      phone: '',                     // Рабочий телефон (пока пусто — кнопка звонка не показывается)
+      yandexReviewUrl: '',           // Ссылка на отзывы в Яндекс Картах (пока пусто — ссылка скрыта)
+      sosWebhookUrl: ''              // URL вебхука n8n для будущей автоматизации SOS (пока не используется)
+    };
+
+    /* ================= ДАННЫЕ ФИКС-ПРАЙСА (v1, 31 позиция) ================= */
+    const PRICE_DATA = {
+      furniture: {
+        note: 'Мебель и навеска',
+        items: [
+          ['Повесить полку (1 шт.)', '500 ₽'],
+          ['Повесить зеркало до 1 м²', '900 ₽'],
+          ['Картина, крючок, мелочь (1 точка)', '300 ₽ / шт.', 'от 2 шт. по 250 ₽ / шт.'],
+          ['Карниз настенный', '1 200 ₽'],
+          ['ТВ на ваш кронштейн', '1 500 ₽'],
+          ['Кронштейн + ТВ', '2 000 ₽ + кронштейн', true],
+          ['Сборка тумбы или простого стеллажа', '800–1 200 ₽'],
+          ['Сборка комода', '1 500 ₽'],
+          ['Сборка шкафа, 2 распашные двери', '1 800 ₽'],
+          ['Сборка шкафа-купе, 2 двери', '2 500 ₽'],
+          ['Передвинуть мебель без разбора', '1 000 ₽'],
+          ['Замена ручки или межкомнатного замка', '700 ₽'],
+          ['Регулировка фасадов (до 4 шт.)', '800 ₽']
+        ]
+      },
+      plumbing: {
+        note: '',
+        items: [
+          ['Засор раковины или мойки', '1 500 ₽'],
+          ['Замена сифона', '1 200 ₽'],
+          ['Замена смесителя (ваш смеситель, готовые подводы)', '1 600 ₽'],
+          ['Гибкая подводка (1 шт.)', '600 ₽'],
+          ['Прокладки или картридж смесителя', '800–1 200 ₽'],
+          ['Поставить фильтр для воды, если место уже подготовлено', '1 000–1 500 ₽'],
+          ['Достать кольцо или предмет из сифона', '1 000 ₽'],
+          ['Держатель, крючок, полка в ванной', '400 ₽ / шт.']
+        ]
+      },
+      electric: {
+        note: 'Работаю с обесточенной линией и только с пола.',
+        items: [
+          ['Замена розетки или выключателя (1 шт.)', '600 ₽'],
+          ['Блок из 2–3 розеток', '1 200 ₽'],
+          ['Кабель в кабель-канале (1 м)', '150 ₽ + канал'],
+          ['Замена вилки на шнуре', '400 ₽ / шт.']
+        ]
+      },
+      tech: {
+        note: 'ПК, техника, ТВ',
+        items: [
+          ['Диагностика ПК или ноутбука', '800 ₽, в зачёт, если чиним сразу', true],
+          ['Windows, драйверы, базовые программы', '2 000 ₽'],
+          ['Программы, чистка от мусора и вирусов', '1 000–1 500 ₽'],
+          ['Продувка ноутбука без разбора или чистка системного блока', '800–1 000 ₽'],
+          ['Настройка Smart TV и приложений', '1 000 ₽'],
+          ['Роутер, принтер, перенос данных, смартфон', '800–1 500 ₽ или по договорённости', true]
+        ]
+      }
+    };
+
+    const TAB_ORDER = ['furniture', 'plumbing', 'electric', 'tech'];
+    const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* ================= UTM / NFC ИСТОЧНИК ================= */
+    /* Метку источника (?src=nfc, utm_source) в текст сообщения соседа не добавляем */
+    const params = new URLSearchParams(window.location.search);
+    const rawSource = (params.get('src') || params.get('utm_source') || '').trim();
+    const cleanSource = rawSource.replace(/[^a-zA-Z0-9а-яА-ЯёЁ_-]/g, '').slice(0, 32);
+
+    function tgBaseUrl() {
+      return 'https://t.me/' + encodeURIComponent(CONFIG.telegramHandle || 'ruki_ryadom');
+    }
+
+    function buildTgUrl(text) {
+      return tgBaseUrl() + '?text=' + encodeURIComponent(text);
+    }
+
+    /* ================= КАСКАДНОЕ ПОЯВЛЕНИЕ ================= */
+    function markReady() {
+      document.body.classList.add('is-ready');
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 300))
+      ]).then(() => requestAnimationFrame(markReady));
+    } else {
+      requestAnimationFrame(markReady);
+    }
+
+    /* Пауза бесконечных анимаций при скрытии вкладки */
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('is-hidden', document.hidden);
+    });
+
+    /* ================= ИНИЦИАЛИЗАЦИЯ ССЫЛОК ИЗ CONFIG ================= */
+    const tgMainBtn = document.getElementById('tgMainBtn');
+    const priceTgBtn = document.getElementById('priceTgBtn');
+    const howTgBtn = document.getElementById('howTgBtn');
+    const toastAction = document.getElementById('toastAction');
+    const copyHandleBtn = document.getElementById('copyHandleBtn');
+    const reviewWrap = document.getElementById('reviewWrap');
+    const reviewLink = document.getElementById('reviewLink');
+
+    tgMainBtn.href = cleanSource ? buildTgUrl('Здравствуйте! Нужна помощь по дому.') : tgBaseUrl();
+    priceTgBtn.href = buildTgUrl('Здравствуйте! Подскажите цену по фото:');
+    howTgBtn.href = buildTgUrl('Здравствуйте! Нужна помощь по дому.');
+    toastAction.href = tgBaseUrl();
+    copyHandleBtn.textContent = '@' + (CONFIG.telegramHandle || 'ruki_ryadom');
+
+    if (CONFIG.yandexReviewUrl) {
+      reviewLink.href = CONFIG.yandexReviewUrl;
+      reviewWrap.hidden = false;
+    }
+
+    /* ================= ЛОГОТИП-ЖЕТОН: TILT + TAP ================= */
+    const logoBtn = document.getElementById('logoBtn');
+    logoBtn.addEventListener('click', () => {
+      if (REDUCED_MOTION) return;
+      logoBtn.classList.remove('is-passing');
+      void logoBtn.offsetWidth;
+      logoBtn.classList.add('is-passing');
+    });
+
+    if (FINE_POINTER && !REDUCED_MOTION) {
+      let logoRaf = 0;
+      logoBtn.addEventListener('pointermove', (e) => {
+        const rect = logoBtn.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        cancelAnimationFrame(logoRaf);
+        logoRaf = requestAnimationFrame(() => {
+          logoBtn.style.transform = 'translateY(-1px) scale(1.015)';
+        });
+      });
+      logoBtn.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(logoRaf);
+        logoBtn.style.transform = '';
+      });
+    }
+
+    /* ================= SPOTLIGHT НА SOS И КАРТОЧКЕ (DESKTOP) ================= */
+    const sosBtn = document.getElementById('sosBtn');
+    const sosBurst = document.getElementById('sosBurst');
+    const cardEl = document.getElementById('card');
+
+    if (FINE_POINTER && !REDUCED_MOTION) {
+      let sosRaf = 0;
+      sosBtn.addEventListener('pointermove', (e) => {
+        const rect = sosBtn.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+        const my = ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%';
+        cancelAnimationFrame(sosRaf);
+        sosRaf = requestAnimationFrame(() => {
+          sosBtn.style.setProperty('--mx', mx);
+          sosBtn.style.setProperty('--my', my);
+        });
+      });
+
+      let cardRaf = 0;
+      cardEl.addEventListener('pointermove', (e) => {
+        const rect = cardEl.getBoundingClientRect();
+        const cmx = (e.clientX - rect.left).toFixed(0) + 'px';
+        const cmy = (e.clientY - rect.top).toFixed(0) + 'px';
+        cancelAnimationFrame(cardRaf);
+        cardRaf = requestAnimationFrame(() => {
+          cardEl.style.setProperty('--cmx', cmx);
+          cardEl.style.setProperty('--cmy', cmy);
+        });
+      });
+    }
+
+    sosBtn.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(8);
+      if (!REDUCED_MOTION) {
+        sosBtn.classList.remove('is-rebound');
+        sosBurst.classList.remove('is-bursting');
+        void sosBtn.offsetWidth;
+        sosBtn.classList.add('is-rebound');
+        sosBurst.classList.add('is-bursting');
+      }
+      openSheet('sheet-sos', sosBtn);
+    });
+
+    /* ================= ТОСТ-УВЕДОМЛЕНИЯ ================= */
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    const toastIco = document.getElementById('toastIco');
+    let toastTimer = 0;
+
+    function showToast(message, options) {
+      const opts = options || {};
+      toastText.textContent = message;
+      toastIco.classList.toggle('toast-ico--info', Boolean(opts.actionText));
+
+      if (opts.actionText && opts.actionHref) {
+        toastAction.textContent = opts.actionText;
+        toastAction.href = opts.actionHref;
+        toastAction.hidden = false;
+      } else {
+        toastAction.hidden = true;
+      }
+
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, opts.duration || 3600);
+    }
+
+    /* ================= КНОПКИ MAX ================= */
+    document.querySelectorAll('[data-max-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (CONFIG.maxUrl) {
+          window.open(CONFIG.maxUrl, '_blank', 'noopener');
+          return;
+        }
+        if (!REDUCED_MOTION) {
+          btn.classList.remove('is-shaking');
+          void btn.offsetWidth;
+          btn.classList.add('is-shaking');
+        }
+        showToast('MAX скоро подключу. Пока пишите в Telegram', {
+          actionText: 'Telegram',
+          actionHref: tgBaseUrl(),
+          duration: 4200
+        });
+      });
+    });
+
+    /* ================= СКАЧИВАНИЕ .VCF И КОПИРОВАНИЕ НИКА ================= */
+    document.getElementById('vcardBtn').addEventListener('click', () => {
+      showToast('Контакт «Руки рядом» скачан');
+    });
+
+    copyHandleBtn.addEventListener('click', () => {
+      const handle = '@' + (CONFIG.telegramHandle || 'ruki_ryadom');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(handle).then(() => {
+          showToast('Ник ' + handle + ' скопирован');
+        }).catch(() => {
+          showToast('Telegram: ' + handle);
+        });
+      } else {
+        showToast('Telegram: ' + handle);
+      }
+    });
+
+    function updateSheetFade(body) {
+      if (!body.classList.contains('sheet-body--fade')) return;
+      const maxScroll = body.scrollHeight - body.clientHeight;
+      body.classList.toggle('fade-top', body.scrollTop > 4);
+      body.classList.toggle('fade-bottom', maxScroll > 4 && body.scrollTop < maxScroll - 4);
+    }
+
+    function updateAllSheetFades() {
+      document.querySelectorAll('.sheet-body--fade').forEach(updateSheetFade);
+    }
+
+    window.addEventListener('resize', updateAllSheetFades);
+
+    /* ================= ДВИЖОК ШТОРОК + DRAG-TO-DISMISS + A11Y ================= */
+    let activeBackdrop = null;
+    let lastTrigger = null;
+
+    function getFocusable(container) {
+      return Array.from(container.querySelectorAll(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter((el) => !el.hidden && el.offsetParent !== null);
+    }
+
+    function openSheet(id, triggerEl) {
+      const backdrop = document.getElementById(id);
+      if (!backdrop) return;
+      if (activeBackdrop && activeBackdrop !== backdrop) {
+        closeSheet(true);
+      }
+      activeBackdrop = backdrop;
+      lastTrigger = triggerEl || document.activeElement;
+
+      const sheet = backdrop.querySelector('.sheet');
+      sheet.style.transform = '';
+      backdrop.style.background = '';
+      backdrop.classList.remove('is-closing');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sheet-open');
+
+      requestAnimationFrame(() => {
+        backdrop.classList.add('is-open');
+        if (id === 'sheet-price') {
+          requestAnimationFrame(updateTabsPill);
+        }
+        requestAnimationFrame(() => updateSheetFade(backdrop.querySelector('.sheet-body')));
+        const closeBtn = backdrop.querySelector('[data-close-sheet]');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      });
+    }
+
+    function closeSheet(immediate) {
+      if (!activeBackdrop) return;
+      const backdrop = activeBackdrop;
+      const sheet = backdrop.querySelector('.sheet');
+      const trigger = lastTrigger;
+
+      activeBackdrop = null;
+      lastTrigger = null;
+      backdrop.style.background = '';
+      sheet.style.transform = '';
+
+      if (immediate || REDUCED_MOTION) {
+        backdrop.classList.remove('is-open', 'is-closing');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('sheet-open');
+        if (trigger && trigger.focus) trigger.focus({ preventScroll: true });
+        return;
+      }
+
+      backdrop.classList.add('is-closing');
+      backdrop.classList.remove('is-open');
+      setTimeout(() => {
+        backdrop.classList.remove('is-closing');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('sheet-open');
+        if (trigger && trigger.focus) trigger.focus({ preventScroll: true });
+      }, 290);
+    }
+
+    document.querySelectorAll('[data-open-sheet]').forEach((btn) => {
+      btn.addEventListener('click', () => openSheet(btn.dataset.openSheet, btn));
+    });
+
+    document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+      btn.addEventListener('click', () => closeSheet(false));
+    });
+
+    document.querySelectorAll('.sheet-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSheet(false);
+      });
+
+      const sheet = backdrop.querySelector('.sheet');
+      const header = backdrop.querySelector('.sheet-header');
+      const body = backdrop.querySelector('.sheet-body');
+
+      /* Волосок под шапкой при скролле */
+      body.addEventListener('scroll', () => {
+        header.classList.toggle('is-scrolled', body.scrollTop > 4);
+        updateSheetFade(body);
+      }, { passive: true });
+
+      /* Drag-to-dismiss на мобилке */
+      let dragging = false;
+      let startY = 0;
+      let startTime = 0;
+      let currentDy = 0;
+
+      function onPointerDown(e) {
+        if (window.innerWidth >= 600) return;
+        if (e.target.closest('button, a, textarea, input')) return;
+        const onDragZone = Boolean(e.target.closest('[data-sheet-drag]'));
+        if (!onDragZone && body.scrollTop > 0) return;
+
+        dragging = true;
+        startY = e.clientY;
+        startTime = performance.now();
+        currentDy = 0;
+        sheet.classList.add('is-dragging');
+      }
+
+      function onPointerMove(e) {
+        if (!dragging) return;
+        const rawDy = e.clientY - startY;
+        if (rawDy < 0 && !e.target.closest('[data-sheet-drag]') && body.scrollTop === 0) {
+          /* Даём прокрутить контент вниз без рывка */
+          dragging = false;
+          sheet.classList.remove('is-dragging');
+          sheet.style.transform = '';
+          backdrop.style.background = '';
+          return;
+        }
+        currentDy = rawDy >= 0 ? rawDy : rawDy * 0.2;
+        sheet.style.transform = 'translateY(' + currentDy.toFixed(1) + 'px)';
+        const progress = Math.max(0, Math.min(1, currentDy / Math.max(1, sheet.offsetHeight)));
+        backdrop.style.background = 'rgba(8, 7, 6, ' + (0.64 * (1 - progress * 0.7)).toFixed(3) + ')';
+      }
+
+      function onPointerUp() {
+        if (!dragging) return;
+        dragging = false;
+        sheet.classList.remove('is-dragging');
+        const elapsed = Math.max(1, performance.now() - startTime);
+        const velocity = currentDy / elapsed;
+        const threshold = sheet.offsetHeight * 0.28;
+
+        if (currentDy > threshold || velocity > 0.6) {
+          closeSheet(false);
+        } else {
+          sheet.style.transform = '';
+          backdrop.style.background = '';
+        }
+      }
+
+      sheet.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    });
+
+    /* Клавиатура: Escape и фокус-ловушка */
+    document.addEventListener('keydown', (e) => {
+      if (!activeBackdrop) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSheet(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable(activeBackdrop);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* ================= SOS-ШТОРКА: ЧИПЫ + ЖИВОЙ ПРЕДПРОСМОТР ================= */
+    const selectedTags = new Set();
+    const sosComment = document.getElementById('sosComment');
+    const sosPreviewText = document.getElementById('sosPreviewText');
+    const sosTgBtn = document.getElementById('sosTgBtn');
+    let pickedService = ''; // «Услуга (цена)» из строки фикс-прайса
+
+    function updateSosPreview() {
+      const tags = Array.from(selectedTags);
+      const comment = sosComment.value.trim();
+      let text = '';
+
+      if (pickedService) {
+        const parts = [];
+        if (tags.length > 0) parts.push(tags.join(', '));
+        if (comment) parts.push(comment);
+        text = 'Здравствуйте! Нужно: ' + pickedService + '.' + (parts.length ? ' ' + parts.join('. ') : '');
+      } else if (tags.length === 0 && !comment) {
+        text = 'Здравствуйте! Нужна помощь по дому.';
+      } else if (tags.length > 0 && comment) {
+        text = 'Здравствуйте! Домашний SOS: ' + tags.join(', ') + '. ' + comment;
+      } else if (tags.length > 0) {
+        text = 'Здравствуйте! Домашний SOS: ' + tags.join(', ') + '.';
+      } else {
+        text = 'Здравствуйте! Домашний SOS: ' + comment;
+      }
+
+      sosPreviewText.textContent = text;
+      sosTgBtn.href = buildTgUrl(text);
+    }
+
+    document.querySelectorAll('[data-sos-tag]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const tag = chip.dataset.sosTag;
+        const active = selectedTags.has(tag);
+        if (active) {
+          selectedTags.delete(tag);
+          chip.setAttribute('aria-pressed', 'false');
+        } else {
+          selectedTags.add(tag);
+          chip.setAttribute('aria-pressed', 'true');
+        }
+        updateSosPreview();
+      });
+    });
+
+    sosComment.addEventListener('input', updateSosPreview);
+    updateSosPreview();
+
+    /* Обычное открытие SOS с главного экрана начинает заявку заново */
+    sosBtn.addEventListener('click', () => {
+      if (!pickedService) return;
+      pickedService = '';
+      selectedTags.clear();
+      document.querySelectorAll('[data-sos-tag]').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+      sosComment.value = '';
+      updateSosPreview();
+    });
+
+    function pickPriceService(name, price) {
+      pickedService = name + ' — ' + price.replace(/\u00A0/g, ' ');
+      selectedTags.clear();
+      document.querySelectorAll('[data-sos-tag]').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+      sosComment.value = '';
+      updateSosPreview();
+      openSheet('sheet-sos', document.querySelector('[data-open-sheet="sheet-price"]'));
+      const body = document.querySelector('#sheet-sos .sheet-body');
+      if (body) body.scrollTop = 0;
+    }
+
+
+    /* ================= ФИКС-ПРАЙС: ТАБЫ + SLIDING PILL + СВАЙП ================= */
+    const priceTablist = document.getElementById('priceTablist');
+    const tabsPill = document.getElementById('tabsPill');
+    const tabButtons = Array.from(priceTablist.querySelectorAll('[role="tab"]'));
+    const pricePanel = document.getElementById('pricePanel');
+    const priceTabNote = document.getElementById('priceTabNote');
+    const priceList = document.getElementById('priceList');
+    let currentTab = 'furniture';
+
+    function updateTabsPill() {
+      const activeBtn = tabButtons.find((b) => b.dataset.tab === currentTab);
+      if (!activeBtn) return;
+      tabsPill.style.width = activeBtn.offsetWidth + 'px';
+      tabsPill.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+    }
+
+    function renderPriceTab(tabKey) {
+      const data = PRICE_DATA[tabKey];
+      if (!data) return;
+
+      priceTabNote.textContent = data.note || '';
+      priceTabNote.hidden = !data.note;
+
+      priceList.textContent = '';
+      data.items.forEach(([name, price, sub]) => {
+        const li = document.createElement('li');
+        li.className = 'price-item';
+
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'price-row';
+        rowBtn.dataset.priceName = name;
+        rowBtn.dataset.priceValue = price;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'price-name';
+        nameSpan.textContent = name;
+
+        const valSpan = document.createElement('span');
+        valSpan.className = 'price-val';
+        const mainSpan = document.createElement('span');
+        mainSpan.className = 'price-main';
+        mainSpan.textContent = price;
+        valSpan.appendChild(mainSpan);
+        if (typeof sub === 'string') {
+          const subSpan = document.createElement('span');
+          subSpan.className = 'price-sub';
+          subSpan.textContent = sub;
+          valSpan.appendChild(subSpan);
+        }
+
+        const side = document.createElement('span');
+        side.className = 'price-side';
+        const arrow = document.createElement('span');
+        arrow.className = 'price-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '›';
+        side.appendChild(valSpan);
+        side.appendChild(arrow);
+
+        rowBtn.appendChild(nameSpan);
+        rowBtn.appendChild(side);
+        li.appendChild(rowBtn);
+        priceList.appendChild(li);
+        bindRuble(li);
+      });
+    }
+
+    function switchPriceTab(nextKey) {
+      if (nextKey === currentTab || !PRICE_DATA[nextKey]) return;
+      const prevIdx = TAB_ORDER.indexOf(currentTab);
+      const nextIdx = TAB_ORDER.indexOf(nextKey);
+      const dir = nextIdx > prevIdx ? 'left' : 'right';
+
+      currentTab = nextKey;
+      tabButtons.forEach((btn) => {
+        const selected = btn.dataset.tab === currentTab;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.tabIndex = selected ? 0 : -1;
+      });
+      pricePanel.setAttribute('aria-labelledby', 'tab-' + currentTab);
+      updateTabsPill();
+
+      if (REDUCED_MOTION) {
+        renderPriceTab(currentTab);
+        updateAllSheetFades();
+        return;
+      }
+
+      const outClass = dir === 'left' ? 'is-switching-out-left' : 'is-switching-out-right';
+      pricePanel.classList.add(outClass);
+      setTimeout(() => {
+        renderPriceTab(currentTab);
+        pricePanel.classList.remove(outClass);
+        updateAllSheetFades();
+      }, 130);
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchPriceTab(btn.dataset.tab));
+      btn.addEventListener('keydown', (e) => {
+        const idx = TAB_ORDER.indexOf(currentTab);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
+          switchPriceTab(next);
+          tabButtons[(idx + 1) % TAB_ORDER.length].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length];
+          switchPriceTab(prev);
+          tabButtons[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length].focus();
+        }
+      });
+    });
+
+    /* Свайп влево/вправо по списку прайса */
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    pricePanel.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    pricePanel.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        const idx = TAB_ORDER.indexOf(currentTab);
+        if (dx < 0 && idx < TAB_ORDER.length - 1) {
+          switchPriceTab(TAB_ORDER[idx + 1]);
+        } else if (dx > 0 && idx > 0) {
+          switchPriceTab(TAB_ORDER[idx - 1]);
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateTabsPill);
+    // Неразрывный пробел между числом и ₽: знак рубля никогда не переносится один
+    function bindRuble(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((n) => { n.nodeValue = n.nodeValue.replace(/(\d)\s+₽/g, '$1\u00A0₽'); });
+    }
+
+    priceList.addEventListener('click', (e) => {
+      const row = e.target.closest('.price-row');
+      if (!row) return;
+      pickPriceService(row.dataset.priceName, row.dataset.priceValue);
+    });
+
+    bindRuble(document.getElementById('sheet-price'));
+
+    renderPriceTab('furniture');
+  </script>
+</body>
+</html>

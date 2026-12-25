@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Михайлов;Евгений;;;
+FN:Руки рядом — Евгений
+ORG:Руки рядом · Люблино
+TITLE:Сосед-мастер · Люблино
+NOTE:Домашний SOS: потекло, заискрило, отвалилось. Мелкий ремонт, сантехника, электрика, мебель, техника. Фикс-цена, оплата после проверки, чек самозанятого. Telegram @ruki_ryadom
+URL:https://t.me/ruki_ryadom
+X-SOCIALPROFILE;TYPE=telegram:https://t.me/ruki_ryadom
+ADR;TYPE=HOME:;;;Люблино;Москва;;;Россия
+END:VCARD
