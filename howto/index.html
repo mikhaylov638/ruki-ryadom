@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <meta name="color-scheme" content="dark">
+  <title>Шпаргалки — короткие инструкции по дому · Руки рядом</title>
+  <meta name="description" content="Короткие инструкции по дому от соседа-мастера из Люблино: по делу, без воды и на пальцах — чтобы сделать аккуратно с первого раза.">
+  <link rel="canonical" href="https://mikhaylov638.github.io/ruki-ryadom/howto/">
+  <meta property="og:title" content="Шпаргалки · Руки рядом">
+  <meta property="og:description" content="Короткие инструкции по дому: по делу, без воды и на пальцах.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mikhaylov638.github.io/ruki-ryadom/howto/">
+  <meta property="og:image" content="https://mikhaylov638.github.io/ruki-ryadom/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Руки рядом — Потекло. Заискрило. Отвалилось. Руки рядом. Мастер-сосед · Люблино">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Шпаргалки · Руки рядом">
+  <meta name="twitter:description" content="Короткие инструкции по дому: по делу, без воды и на пальцах.">
+  <meta name="twitter:image" content="https://mikhaylov638.github.io/ruki-ryadom/assets/og-image.png">
+
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <style>
+    /* Локальные шрифты Inter и Manrope (вариативные, кириллица + латиница + ₽), без запросов к Google Fonts */
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/inter-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+20BD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../assets/fonts/manrope-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../assets/fonts/manrope-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../assets/fonts/manrope-latin-ext.woff2') format('woff2'); unicode-range: U+20BD; }
+
+
+    :root {
+      --bg: #121110; --bg-deep: #0C0B0A; --card: #1C1A17; --surface: #25221E; --surface-2: #2E2A25; --sheet: #1F1C19;
+      --glass: rgba(255, 244, 230, 0.035); --glass-strong: rgba(255, 244, 230, 0.065);
+      --border: #35302A; --border-soft: rgba(255, 240, 220, 0.075); --hairline-top: rgba(255, 244, 230, 0.11);
+      --text: #F1ECE3; --text-2: #C9C0B2; --muted: #A39B8E; --muted-2: #8C8377;
+      --accent: #E8A33D; --accent-hover: #F2B655; --accent-press: #D8942F;
+      --accent-soft: rgba(232, 163, 61, 0.14); --accent-glow: rgba(232, 163, 61, 0.28);
+      --leather: #B5713F; --on-accent: #17130E; --focus: #F2B655;
+      --shadow-card: 0 1px 0 var(--hairline-top) inset, 0 24px 60px -20px rgba(0, 0, 0, 0.68), 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.35);
+      --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px; --r-pill: 999px;
+      --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.4, .64, 1); --ease-soft: cubic-bezier(.4, 0, .2, 1);
+      --gutter: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--bg-deep); color-scheme: dark; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100svh; font-family: var(--font-text); font-size: 15px; line-height: 1.5; color: var(--text);
+      background:
+        radial-gradient(120% 58% at 50% -10%, rgba(232, 163, 61, 0.08), transparent 62%),
+        radial-gradient(140% 100% at 50% 48%, var(--bg) 42%, var(--bg-deep) 100%);
+      background-attachment: fixed; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    body.lb-open { overflow: hidden; }
+    .noise { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0.032; mix-blend-mode: soft-light; pointer-events: none; z-index: 60; }
+    .top-hairline { position: fixed; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--leather) 22%, var(--accent) 50%, var(--leather) 78%, transparent); opacity: 0.72; pointer-events: none; z-index: 70; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    button { font: inherit; color: inherit; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+    /* Шапка */
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(18, 17, 16, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
+    .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; border-radius: var(--r-sm); }
+    .brand img { width: 52px; height: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+    .brand span { font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
+    .tg-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-btn); transition: border-color 180ms var(--ease-soft), color 180ms var(--ease-soft); }
+    .tg-link:hover { border-color: var(--accent); color: var(--text); }
+    .tg-link svg { width: 16px; height: 16px; color: var(--accent); }
+
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); user-select: none; }
+    .badge::before, .badge::after { content: ""; width: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--border)); }
+    .badge::after { background: linear-gradient(90deg, var(--border), transparent); }
+
+    .btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: var(--r-md); border: 0; background: linear-gradient(180deg, #F4BC60 0%, #E8A33D 56%, #D08A2A 100%); color: var(--on-accent); font-family: var(--font-display); font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.36) inset, 0 -6px 14px rgba(120,70,10,.26) inset, 0 10px 28px -6px rgba(232,163,61,.45), 0 2px 4px rgba(0,0,0,.42); transition: transform 200ms var(--ease-spring), filter 180ms var(--ease-soft); }
+    .btn-accent:hover { filter: brightness(1.05); }
+    .btn-accent:active { transform: scale(0.97); }
+    .btn-accent svg { width: 20px; height: 20px; }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: border-color 180ms var(--ease-soft), color 180ms var(--ease-soft); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    .site-foot { padding: 28px 0 36px; color: var(--muted-2); font-size: 13px; text-align: center; }
+    .site-foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--muted); text-decoration: none; }
+    .site-foot a:hover { color: var(--accent); }
+    @media (max-width: 359px) { :root { --gutter: 14px; } }
+  </style>
+  <style>
+    .hero { padding: 34px 0 22px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hero h1 { margin: 14px 0 8px; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 5.2vw, 44px); line-height: 1.08; letter-spacing: -0.025em; }
+    .hero p { margin: 0; max-width: 520px; color: var(--text-2); font-size: 16px; }
+
+    .tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .search { position: relative; }
+    .search-ico { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+    .search input { width: 100%; height: 52px; padding: 0 56px 0 46px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: var(--font-text); font-size: 16px; box-shadow: var(--shadow-btn); transition: border-color 180ms var(--ease-soft), box-shadow 180ms var(--ease-soft); -webkit-appearance: none; appearance: none; }
+    .search input::placeholder { color: var(--muted-2); }
+    .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search-clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .search-clear:hover { color: var(--text); }
+    .search.has-value .search-clear { display: inline-flex; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; }
+    .filters::-webkit-scrollbar { display: none; }
+    .fchip { flex: 0 0 auto; height: 44px; padding: 0 15px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background-color 180ms var(--ease-soft), border-color 180ms var(--ease-soft), color 180ms var(--ease-soft), transform 220ms var(--ease-spring); }
+    .fchip:active { transform: scale(0.96); }
+    .fchip .cnt { min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--r-pill); background: var(--glass-strong); color: var(--muted); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+    .fchip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .fchip[aria-pressed="true"] .cnt { background: var(--accent); color: var(--on-accent); }
+    .fchip.is-empty:not([aria-pressed="true"]) { color: var(--muted-2); }
+
+    .results-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; min-height: 18px; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding-bottom: 12px; }
+    .gcard { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px; border-radius: var(--r-lg); border: 1px solid var(--border-soft); background: var(--card); box-shadow: var(--shadow-card); text-decoration: none; color: inherit; position: relative; transition: transform 260ms var(--ease-out), border-color 200ms var(--ease-soft); }
+    .gcard:hover { transform: translateY(-2px); border-color: rgba(232, 163, 61, 0.45); }
+    .gcard-cover { display: block; aspect-ratio: 4 / 5; border-radius: var(--r-sm); overflow: hidden; background: var(--bg-deep); border: 1px solid var(--border-soft); }
+    .gcard-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gcard-body { display: flex; flex-direction: column; min-width: 0; padding: 2px 2px 2px 0; }
+    .gcard-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .gcard-cat { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .gcard-meta { color: var(--muted); font-size: 12.5px; }
+    .gcard h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.22; letter-spacing: -0.01em; }
+    .gcard p { margin: 0; color: var(--text-2); font-size: 13.5px; line-height: 1.42; }
+    .gcard-more { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13.5px; font-weight: 600; }
+    .gcard-more span { transition: transform 200ms var(--ease-out); }
+    .gcard:hover .gcard-more span { transform: translateX(3px); }
+
+    .empty { display: none; text-align: center; padding: 34px 20px 36px; border-radius: var(--r-lg); border: 1px dashed var(--border); background: var(--glass); }
+    .empty.is-visible { display: block; }
+    .empty-ico { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+    .empty-ico svg { width: 24px; height: 24px; }
+    .empty p { margin: 0 auto 18px; max-width: 440px; color: var(--text-2); font-size: 15px; }
+    .empty a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .gcard { grid-template-columns: 1fr; padding: 12px 12px 16px; }
+      .gcard-cover { border-radius: var(--r-md); }
+      .gcard-body { padding: 14px 6px 0; }
+      .gcard h2 { font-size: 19px; }
+      .gcard p { font-size: 14.5px; }
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { padding: 52px 0 30px; }
+      .tools { flex-direction: row; align-items: center; }
+      .search { flex: 1 1 380px; }
+      .filters { flex: 0 0 auto; }
+    }
+    @media (max-width: 420px) {
+      .hero { padding-top: 26px; }
+      .gcard { grid-template-columns: 100px 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="noise" aria-hidden="true" focusable="false"><filter id="noise-filter"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#noise-filter)"/></svg>
+  <div class="top-hairline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="../" aria-label="Руки рядом — на визитку">
+        <img src="../assets/logo-hands-light-2x.png" width="896" height="325" alt="" decoding="async">
+        <span>Руки рядом</span>
+      </a>
+      <a class="tg-link" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 4.3 18.4 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.2 2.9c.9-.3 1.6.2 1.4 1.4Z"/></svg><span>@ruki_ryadom</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge"><span>Сделай сам · Шпаргалки</span></div>
+      <h1>Короткие инструкции по дому</h1>
+      <p>По делу, без воды и на пальцах — чтобы сделать аккуратно с первого раза.</p>
+    </section>
+
+    <section class="tools" aria-label="Поиск и фильтры">
+      <div class="search" id="searchBox">
+        <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.3 13.3 3.5 3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Найти шпаргалку" autocomplete="off" enterkeyhint="search" aria-label="Поиск по шпаргалкам">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Очистить поиск">×</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Категории"></div>
+    </section>
+
+    <p class="results-note" id="resultsNote" aria-live="polite"></p>
+
+    <section class="grid" id="grid" aria-label="Список шпаргалок"></section>
+
+    <section class="empty" id="empty" aria-live="polite">
+      <div class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 8h7M9 11.5h5"/></svg></div>
+      <p>Здесь скоро появятся шпаргалки. Если вопрос срочный — напиши в Telegram <a href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">@ruki_ryadom</a>, подскажу или зайду помочь.</p>
+      <button type="button" class="btn-ghost" id="showAll">Показать все</button>
+    </section>
+  </main>
+
+  <footer class="site-foot wrap">
+    Руки рядом · сосед-мастер · Люблино · <a href="../">Открыть визитку</a>
+  </footer>
+
+  <script>
+    /* ============================================================
+       ШПАРГАЛКИ. Чтобы добавить новую:
+       1) положи страницу в /howto/<slug>/ и картинки в /howto/<slug>/assets/
+       2) допиши объект в массив GUIDES ниже.
+       category — одна из: Электрика, Сантехника, Мебель, Техника.
+       tags — слова, по которым шпаргалку найдёт поиск.
+       ============================================================ */
+    const GUIDES = [
+      {
+        title: "Сломалась вилка — как прикрутить новую по-человечески",
+        category: "Электрика",
+        meta: "5 шагов · 30 сек",
+        description: "Чтобы не грелась, не искрила и провод не вырвало, когда кто-то дёрнет за шнур.",
+        cover: "./vilka/assets/slide-01-strip.png",
+        url: "./vilka/",
+        tags: ["вилка", "шнур", "провод", "ншви", "наконечник", "кримпер", "розетка", "электрика"]
+      }
+    ];
+
+    const CATEGORIES = ["Все", "Электрика", "Сантехника", "Мебель", "Техника"];
+
+    (function () {
+      const grid = document.getElementById("grid");
+      const empty = document.getElementById("empty");
+      const filters = document.getElementById("filters");
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("searchClear");
+      const searchBox = document.getElementById("searchBox");
+      const note = document.getElementById("resultsNote");
+      const showAll = document.getElementById("showAll");
+
+      let activeCat = "Все";
+      let query = "";
+
+      const norm = (s) => String(s || "").toLowerCase().replace(/ё/g, "е").trim();
+
+      function matchesQuery(g, q) {
+        if (!q) return true;
+        const hay = norm([g.title, g.description, g.category, g.meta, ...(g.tags || [])].join(" "));
+        return q.split(/\s+/).every((w) => hay.includes(w));
+      }
+
+      function plural(n) {
+        const a = n % 10, b = n % 100;
+        if (a === 1 && b !== 11) return "шпаргалка";
+        if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return "шпаргалки";
+        return "шпаргалок";
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function renderFilters() {
+        const q = norm(query);
+        filters.innerHTML = CATEGORIES.map((cat) => {
+          const count = GUIDES.filter((g) => (cat === "Все" || g.category === cat) && matchesQuery(g, q)).length;
+          return '<button type="button" class="fchip' + (count === 0 ? " is-empty" : "") + '" data-cat="' + esc(cat) + '" aria-pressed="' + (cat === activeCat) + '">' +
+            esc(cat) + '<span class="cnt" aria-label="' + count + ' ' + plural(count) + '">' + count + "</span></button>";
+        }).join("");
+      }
+
+      function cardHtml(g) {
+        return '<a class="gcard" href="' + esc(g.url) + '">' +
+          '<span class="gcard-cover"><img src="' + esc(g.cover) + '" width="1080" height="1350" alt="Обложка: ' + esc(g.title) + '" loading="lazy" decoding="async"></span>' +
+          '<span class="gcard-body">' +
+            '<span class="gcard-top"><span class="gcard-cat">' + esc(g.category) + '</span><span class="gcard-meta">' + esc(g.meta) + "</span></span>" +
+            "<h2>" + esc(g.title) + "</h2>" +
+            "<p>" + esc(g.description) + "</p>" +
+            '<span class="gcard-more">Открыть шпаргалку <span aria-hidden="true">→</span></span>' +
+          "</span></a>";
+      }
+
+      function render() {
+        const q = norm(query);
+        const list = GUIDES.filter((g) => (activeCat === "Все" || g.category === activeCat) && matchesQuery(g, q));
+        grid.innerHTML = list.map(cardHtml).join("");
+        const none = list.length === 0;
+        empty.classList.toggle("is-visible", none);
+        grid.hidden = none;
+        note.textContent = none ? "" : list.length + " " + plural(list.length) + (activeCat !== "Все" ? " · " + activeCat : "");
+        searchBox.classList.toggle("has-value", input.value.length > 0);
+        renderFilters();
+      }
+
+      filters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fchip");
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        render();
+      });
+
+      input.addEventListener("input", () => { query = input.value; render(); });
+      input.addEventListener("search", () => { query = input.value; render(); });
+
+      clearBtn.addEventListener("click", () => { input.value = ""; query = ""; render(); input.focus(); });
+
+      showAll.addEventListener("click", () => {
+        activeCat = "Все"; input.value = ""; query = ""; render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
