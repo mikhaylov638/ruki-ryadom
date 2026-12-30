@@ -2693,7 +2693,7 @@
     const sosComment = document.getElementById('sosComment');
     const sosPreviewText = document.getElementById('sosPreviewText');
     const sosTgBtn = document.getElementById('sosTgBtn');
-    let pickedService = ''; // «Услуга (цена)» из строки фикс-прайса
+    let pickedService = ''; // чистое название услуги из строки фикс-прайса (без цены)
 
     function updateSosPreview() {
       const tags = Array.from(selectedTags);
@@ -2701,10 +2701,9 @@
       let text = '';
 
       if (pickedService) {
-        const parts = [];
-        if (tags.length > 0) parts.push(tags.join(', '));
-        if (comment) parts.push(comment);
-        text = 'Здравствуйте! Нужно: ' + pickedService + '.' + (parts.length ? ' ' + parts.join('. ') : '');
+        text = 'Здравствуйте! Нужна услуга: ' + pickedService + '.';
+        if (tags.length > 0) text += ' ' + tags.join(', ') + '.';
+        if (comment) text += ' ' + comment;
       } else if (tags.length === 0 && !comment) {
         text = 'Здравствуйте! Нужна помощь по дому.';
       } else if (tags.length > 0 && comment) {
@@ -2747,8 +2746,8 @@
       updateSosPreview();
     });
 
-    function pickPriceService(name, price) {
-      pickedService = name + ' — ' + price.replace(/\u00A0/g, ' ');
+    function pickPriceService(name) {
+      pickedService = name.trim();
       selectedTags.clear();
       document.querySelectorAll('[data-sos-tag]').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
       sosComment.value = '';
@@ -2910,7 +2909,7 @@
     priceList.addEventListener('click', (e) => {
       const row = e.target.closest('.price-row');
       if (!row) return;
-      pickPriceService(row.dataset.priceName, row.dataset.priceValue);
+      pickPriceService(row.dataset.priceName);
     });
 
     bindRuble(document.getElementById('sheet-price'));
