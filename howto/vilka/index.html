@@ -160,6 +160,8 @@
     .lb.is-open { display: block; }
     .lb-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: calc(64px + env(safe-area-inset-top)) 8px calc(64px + env(safe-area-inset-bottom)); touch-action: pan-y; }
     .lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: var(--r-md); box-shadow: 0 20px 60px rgba(0,0,0,.6); user-select: none; -webkit-user-drag: none; }
+    .nav-btn, .lb-nav, .lb-close { padding: 0; line-height: 0; display: grid; place-items: center; }
+    .nav-btn svg, .lb-nav svg, .lb-close svg { display: block; pointer-events: none; }
     .lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: rgba(37, 34, 30, 0.9); color: var(--text); font-size: 26px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
     .lb-count { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); height: 48px; display: inline-flex; align-items: center; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; color: var(--text); font-variant-numeric: tabular-nums; }
     .lb-nav { position: absolute; bottom: calc(8px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border); background: rgba(37, 34, 30, 0.92); color: var(--text); font-size: 22px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
@@ -249,12 +251,12 @@
         <li class="track-end" aria-hidden="true"></li>
       </ol>
       <div class="controls">
-        <button type="button" class="nav-btn" id="prevBtn" aria-label="Предыдущая карточка">←</button>
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Предыдущая карточка"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
         <div class="steps-ind">
           <span class="counter" id="counter" aria-live="polite"><b>01</b> / 05</span>
           <div class="dots" id="dots" role="group" aria-label="Перейти к шагу"><button type="button" class="dot" data-go="0" aria-label="Шаг 1: Зачисти изоляцию" aria-current="true"><span>01</span></button><button type="button" class="dot" data-go="1" aria-label="Шаг 2: Надень НШВИ"><span>02</span></button><button type="button" class="dot" data-go="2" aria-label="Шаг 3: Обожми кримпером"><span>03</span></button><button type="button" class="dot" data-go="3" aria-label="Шаг 4: Земля — по центру"><span>04</span></button><button type="button" class="dot" data-go="4" aria-label="Шаг 5: Закрой и проверь"><span>05</span></button></div>
         </div>
-        <button type="button" class="nav-btn" id="nextBtn" aria-label="Следующая карточка">→</button>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="Следующая карточка"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </div>
       <p class="hint">Листай свайпом · нажми на карточку, чтобы увеличить</p>
     </section>
@@ -285,12 +287,12 @@
 
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр карточки" aria-hidden="true">
     <span class="lb-count" id="lbCount">01 / 05</span>
-    <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
     <div class="lb-stage" id="lbStage">
       <img id="lbImg" src="./assets/slide-01-strip.png" width="1080" height="1350" alt="">
     </div>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Предыдущая карточка">←</button>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Следующая карточка">→</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Предыдущая карточка"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Следующая карточка"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
   </div>
 
   <script>
