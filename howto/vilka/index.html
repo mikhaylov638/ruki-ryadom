@@ -136,6 +136,16 @@
     .dot[aria-current="true"] span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
     .hint { margin: 2px 0 0; text-align: center; color: var(--muted-2); font-size: 12.5px; }
 
+    /* Кнопка «Поделиться инструкцией» */
+    .share-row { display: flex; justify-content: center; margin: 14px 0 0; }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 22px; border-radius: var(--r-pill); border: 1px solid rgba(232, 163, 61, 0.45); background: var(--surface); color: #F1ECE3; font-family: var(--font-text); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; box-shadow: var(--shadow-btn); transition: border-color 180ms var(--ease-soft), background-color 180ms var(--ease-soft), color 180ms var(--ease-soft), transform 200ms var(--ease-spring); }
+    .share-btn svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--accent); }
+    .share-btn:hover { border-color: var(--accent); background: var(--surface-2); box-shadow: var(--shadow-btn), 0 0 0 3px var(--accent-soft); }
+    .share-btn:active { transform: scale(0.98); border-color: var(--accent-press); }
+    .share-btn[aria-busy="true"] { cursor: progress; color: var(--text-2); }
+    .share-btn.is-done { border-color: var(--accent); color: var(--accent-hover); }
+    @media (min-width: 720px) { .share-btn { width: auto; min-width: 300px; } .share-row { margin-top: 18px; } }
+
     /* Текстовые шаги */
     .text-steps { margin-top: 40px; }
     .sec-title { margin: 0 0 16px; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.015em; }
@@ -260,6 +270,13 @@
       </div>
       <p class="hint">Листай свайпом · нажми на карточку, чтобы увеличить</p>
     </section>
+
+    <div class="share-row">
+      <button type="button" class="share-btn" id="shareBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        <span class="share-label" id="shareLabel" aria-live="polite">Поделиться инструкцией</span>
+      </button>
+    </div>
 
     <section class="text-steps" aria-labelledby="stepsTitle">
       <h2 class="sec-title" id="stepsTitle">Коротко по шагам</h2>
@@ -424,6 +441,148 @@
       window.addEventListener("resize", () => { sizeEnd(); goTo(current, false); });
       sizeEnd();
       paint(0);
+    })();
+  </script>
+  <script>
+    /* «Поделиться инструкцией»: альбом из 5 PNG через Web Share API, иначе ссылка / копирование */
+    (function () {
+      var btn = document.getElementById("shareBtn");
+      var label = document.getElementById("shareLabel");
+      if (!btn || !label) return;
+      var DEFAULT = "Поделиться инструкцией";
+      var slugMatch = location.pathname.match(/\/howto\/([^\/]+)\//);
+      var slug = slugMatch ? slugMatch[1] : "howto";
+      var files = null;
+      var loading = null;
+      var resetTimer = null;
+
+      function setLabel(text, done) {
+        clearTimeout(resetTimer);
+        label.textContent = text;
+        btn.classList.toggle("is-done", !!done);
+      }
+      function flash(text, ms, done) {
+        setLabel(text, done);
+        resetTimer = setTimeout(function () { setLabel(DEFAULT, false); }, ms);
+      }
+      function reset() { setLabel(DEFAULT, false); btn.removeAttribute("aria-busy"); }
+      function isAbort(err) { return !!err && err.name === "AbortError"; }
+
+      function slideSrcs() {
+        return Array.prototype.map.call(document.querySelectorAll("#track .slide img"), function (img) {
+          return img.getAttribute("src");
+        }).slice(0, 5);
+      }
+
+      // Фоновая предзагрузка: собираем 5 File заранее, чтобы по клику share() вызвался синхронно
+      function preload() {
+        if (files) return Promise.resolve(files);
+        if (loading) return loading;
+        var srcs = slideSrcs();
+        loading = Promise.all(srcs.map(function (src, i) {
+          return fetch(src, { cache: "force-cache" }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status + " " + src);
+            return res.blob();
+          }).then(function (blob) {
+            var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+            return new File([blob], "ruki-ryadom-" + slug + "-" + n + ".png", { type: "image/png" });
+          });
+        })).then(function (arr) {
+          if (arr.length !== 5) throw new Error("slides: " + arr.length);
+          files = arr;
+          loading = null;
+          return files;
+        }, function (err) {
+          loading = null;
+          throw err;
+        });
+        return loading;
+      }
+
+      function startPreload() { setTimeout(function () { preload().catch(function () {}); }, 300); }
+      if (document.readyState === "complete") startPreload();
+      else window.addEventListener("load", startPreload);
+
+      function canShareFiles(list) {
+        if (!list || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+        try { return navigator.canShare({ files: list }) === true; } catch (e) { return false; }
+      }
+
+      function legacyCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyLink() {
+        var url = location.href;
+        var done = function () { flash("Ссылка скопирована ✓", 2500, true); };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(url).then(done, function () { legacyCopy(url); done(); });
+        } else {
+          legacyCopy(url);
+          done();
+        }
+      }
+
+      function shareLink() {
+        if (typeof navigator.share === "function") {
+          var p;
+          try { p = navigator.share({ title: document.title, url: location.href }); }
+          catch (err) { if (!isAbort(err)) copyLink(); else reset(); return; }
+          Promise.resolve(p).then(reset, function (err) { if (isAbort(err)) reset(); else copyLink(); });
+          return;
+        }
+        copyLink();
+      }
+
+      // Вызывать только синхронно из обработчика клика (user activation)
+      function shareFiles(list, allowRetryHint) {
+        var p;
+        try { p = navigator.share({ files: list }); }
+        catch (err) {
+          if (isAbort(err)) { reset(); return; }
+          if (allowRetryHint && err && err.name === "NotAllowedError") { flash("Готово — нажмите ещё раз", 4000, true); return; }
+          shareLink();
+          return;
+        }
+        Promise.resolve(p).then(reset, function (err) {
+          if (isAbort(err)) { reset(); return; }
+          if (allowRetryHint && err && err.name === "NotAllowedError") { flash("Готово — нажмите ещё раз", 4000, true); return; }
+          shareLink();
+        });
+      }
+
+      btn.addEventListener("click", function () {
+        if (files) {
+          if (canShareFiles(files)) shareFiles(files, false);
+          else shareLink();
+          return;
+        }
+        // Картинки ещё не готовы (или файлы не поддерживаются — тогда ждать незачем)
+        if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") { shareLink(); return; }
+        setLabel("Готовлю картинки…", false);
+        btn.setAttribute("aria-busy", "true");
+        preload().then(function (list) {
+          btn.removeAttribute("aria-busy");
+          if (canShareFiles(list)) shareFiles(list, true);
+          else shareLink();
+        }, function () {
+          btn.removeAttribute("aria-busy");
+          shareLink();
+        });
+      });
     })();
   </script>
 </body>
