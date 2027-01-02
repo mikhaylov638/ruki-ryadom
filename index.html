@@ -1846,6 +1846,81 @@
         opacity: 1;
       }
     }
+
+    /* ===== Подарочные сертификаты (превью, не в проде) ===== */
+    .gift-entry {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; margin: -6px auto 2px; padding: 0 14px;
+      border: 0; background: transparent; cursor: pointer;
+      font-family: var(--font-text); font-size: 13px; font-weight: 500; line-height: 16px;
+      color: var(--text-2); text-decoration: none; border-radius: var(--r-sm);
+      transition: color 180ms var(--ease-soft), background-color 180ms var(--ease-soft);
+    }
+    .gift-entry svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+    .gift-entry .gift-arrow { color: var(--muted); margin-left: 1px; }
+    @media (hover: hover) and (pointer: fine) { .gift-entry:hover { color: var(--text); background: var(--glass); } }
+    .gift-entry:active { background: var(--glass-strong); }
+
+    .gift-price-link {
+      width: 100%; margin-top: 10px; min-height: 48px; padding: 0 16px;
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border-soft); border-radius: var(--r-md);
+      background: var(--glass); color: var(--text-2); cursor: pointer;
+      font-family: var(--font-text); font-size: 14px; font-weight: 500; text-align: left;
+      transition: background-color 180ms var(--ease-soft), color 180ms var(--ease-soft);
+    }
+    .gift-price-link svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+    .gift-price-link .gift-arrow { margin-left: auto; color: var(--muted); }
+    .gift-price-link:active { background: var(--glass-strong); }
+
+    .footer-gift { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; margin: -14px -4px; padding: 4px 6px; border-radius: var(--r-xs); }
+    @media (hover: hover) and (pointer: fine) { .footer-gift:hover { color: var(--text-2); } }
+
+    .gift-track {
+      container-type: inline-size;
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 0 -20px; padding: 4px 20px 6px; scroll-padding-inline: 20px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .gift-track::-webkit-scrollbar { display: none; }
+    .gcert {
+      position: relative; flex: 0 0 84%; scroll-snap-align: start;
+      aspect-ratio: 1000 / 625;
+      border-radius: 18px; border: 1px solid #35302A; overflow: hidden;
+      background: radial-gradient(120% 90% at 100% 0%, rgba(232,163,61,.07) 0%, rgba(232,163,61,0) 55%), linear-gradient(160deg,#1E1B18 0%,#161412 55%,#121110 100%);
+      padding: 5.2cqw 6cqw 4.4cqw; display: flex; flex-direction: column;
+    }
+    .gcert--hero { border-color: rgba(232,163,61,.55);
+      background: radial-gradient(120% 100% at 100% 0%, rgba(232,163,61,.16) 0%, rgba(232,163,61,0) 60%), linear-gradient(160deg,#221E19 0%,#181512 55%,#131210 100%); }
+    .gcert-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .gcert-logo { width: 25cqw; height: auto; display: block; opacity: .95; }
+    .gcert-kind { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: 2.3cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 1.4cqw; }
+    .gcert--hero .gcert-kind { color: var(--accent); }
+    .gcert-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: .6cqw; }
+    .gcert-nom { font-family: var(--font-display); font-weight: 800; font-size: 17.6cqw; line-height: .92; letter-spacing: -.045em; color: var(--text); white-space: nowrap; }
+    .gcert-nom span { font-size: 10.4cqw; margin-left: 1.4cqw; color: var(--text-2); font-weight: 700; }
+    .gcert--hero .gcert-nom, .gcert--hero .gcert-nom span { color: var(--accent); }
+    .gcert-price { white-space: nowrap; display: flex; align-items: baseline; gap: 1.6cqw; margin-top: 2.6cqw; font-family: var(--font-display); font-weight: 700; font-size: 4.4cqw; line-height: 1; color: var(--text-2); }
+    .gcert-price .lbl { font-family: var(--font-text); font-weight: 500; font-size: 3cqw; color: var(--muted); }
+    .gcert-price .val { color: var(--text); }
+    .gcert-price s { color: #8C8377; text-decoration-thickness: .4cqw; text-decoration-color: #B5713F; font-weight: 600; }
+    .gcert-price .now { color: var(--accent); font-size: 5.2cqw; font-weight: 800; }
+    .gcert-badge { align-self: center; margin-left: .6cqw; font-family: var(--font-display); font-weight: 800; font-size: 2.8cqw; line-height: 1; color: #121110; background: var(--accent); border-radius: 999px; padding: 1.1cqw 1.8cqw 1.2cqw; }
+    .gcert-covers { margin-top: 2.2cqw; font-size: 3.1cqw; line-height: 1.2; font-weight: 500; color: var(--text-2); }
+    .gcert-foot { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,240,220,.08); padding-top: 2.2cqw; font-size: 2.3cqw; color: #8C8377; font-weight: 500; }
+
+    .gift-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .gift-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: background-color 180ms, width 180ms; }
+    .gift-dots span.is-active { background: var(--accent); width: 16px; border-radius: 3px; }
+    .gift-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .gift-pick button {
+      min-height: 46px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--glass);
+      color: var(--text-2); font-family: var(--font-display); font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: background-color 180ms, border-color 180ms, color 180ms;
+    }
+    .gift-pick button[aria-pressed="true"] { border-color: rgba(232,163,61,.7); background: var(--accent-soft); color: var(--text); }
+    .gift-pick button small { display: block; font-family: var(--font-text); font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    #sheet-gift .sheet { max-width: 440px; }
   </style>
 </head>
 <body>
@@ -1973,6 +2048,11 @@
         <span>Контакт</span>
       </a>
     </nav>
+
+    <!-- Подарочный сертификат -->
+    <button type="button" class="gift-entry reveal" style="--delay: 800ms" data-open-gift aria-haspopup="dialog" aria-controls="sheet-gift">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2h13.2v2.6H3.4z"/><path d="M4.6 10.8v5.1a1 1 0 0 0 1 1h8.8a1 1 0 0 0 1-1v-5.1"/><path d="M10 8.2v8.7"/><path d="M10 8.2C8.6 8.2 6.6 7.9 6.2 6.6 5.9 5.5 6.8 4.6 7.8 4.9 9 5.3 9.7 6.9 10 8.2Z"/><path d="M10 8.2c1.4 0 3.4-.3 3.8-1.6.3-1.1-.6-2-1.6-1.7C11 5.3 10.3 6.9 10 8.2Z"/></svg><span>Подарочный сертификат</span>
+    </button>
 
     <!-- 10. Подвал -->
     <footer class="footer reveal" style="--delay: 820ms">
@@ -2233,6 +2313,66 @@
             <path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/>
           </svg>
           <span>Написать в Telegram</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+
+  <!-- ================= ШТОРКА: ПОДАРОЧНЫЙ СЕРТИФИКАТ (превью) ================= -->
+  <div class="sheet-backdrop" id="sheet-gift" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+      <div class="sheet-handle-zone" data-sheet-drag><div class="sheet-handle"></div></div>
+      <header class="sheet-header" data-sheet-drag>
+        <div>
+          <h2 class="sheet-title" id="gift-title">Подарочный сертификат</h2>
+          <p class="sheet-subtitle">Подари соседу руки. Номинал идёт на осмотр и любые работы.</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body sheet-stagger">
+        <div class="gift-track" id="giftTrack" aria-label="Сертификаты, листайте вбок">
+            <article class="gcert" data-nom="2 000">
+              <div class="gcert-top"><img class="gcert-logo" src="./assets/logo-hands-light-2x.png" alt="" width="250" height="91"><div class="gcert-kind">Подарочный сертификат</div></div>
+              <div class="gcert-mid">
+                <div class="gcert-nom">2 000<span>₽</span></div>
+                <div class="gcert-price"><span class="lbl">Цена</span><span class="val">2 000 ₽</span></div>
+                <div class="gcert-covers">Осмотр квартиры</div>
+              </div>
+              <div class="gcert-foot"><span>Действует 6 месяцев</span><span>@ruki_ryadom</span></div>
+            </article>
+            <article class="gcert" data-nom="4 000">
+              <div class="gcert-top"><img class="gcert-logo" src="./assets/logo-hands-light-2x.png" alt="" width="250" height="91"><div class="gcert-kind">Подарочный сертификат</div></div>
+              <div class="gcert-mid">
+                <div class="gcert-nom">4 000<span>₽</span></div>
+                <div class="gcert-price"><span class="lbl">Цена</span><span class="val">4 000 ₽</span></div>
+                <div class="gcert-covers">Осмотр + 2 000 ₽ на работы</div>
+              </div>
+              <div class="gcert-foot"><span>Действует 6 месяцев</span><span>@ruki_ryadom</span></div>
+            </article>
+            <article class="gcert gcert--hero" data-nom="6 000">
+              <div class="gcert-top"><img class="gcert-logo" src="./assets/logo-hands-light-2x.png" alt="" width="250" height="91"><div class="gcert-kind">Подарочный сертификат</div></div>
+              <div class="gcert-mid">
+                <div class="gcert-nom">6 000<span>₽</span></div>
+                <div class="gcert-price"><span class="lbl">Цена</span><s>6 000 ₽</s><span class="now">5 000 ₽</span><span class="gcert-badge">−1 000 ₽</span></div>
+                <div class="gcert-covers">Осмотр + 4 000 ₽ на работы</div>
+              </div>
+              <div class="gcert-foot"><span>Действует 6 месяцев</span><span>@ruki_ryadom</span></div>
+            </article>
+        </div>
+        <div class="gift-dots" id="giftDots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+        <div class="gift-pick" role="group" aria-label="Выбрать номинал">
+          <button type="button" data-gift-pick="2 000" aria-pressed="false">2 000 ₽</button>
+          <button type="button" data-gift-pick="4 000" aria-pressed="false">4 000 ₽</button>
+          <button type="button" data-gift-pick="6 000" aria-pressed="false">6 000 ₽<small>за 5 000 ₽</small></button>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <a class="btn-primary" id="giftTgBtn" href="https://t.me/ruki_ryadom" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 4.6a1.2 1.2 0 0 0-1.3-.2L3.2 11a1.1 1.1 0 0 0 .1 2.1l4.1 1.3 1.5 4.8a1 1 0 0 0 1.7.4l2.4-2.4 4.1 3a1.2 1.2 0 0 0 1.9-.7l2.6-13.6a1.2 1.2 0 0 0-.4-1.3ZM9.6 14.3l8.1-6.2-6.3 7.5-.3 2.5-1.1-3.5-3.4-1.1 11.7-4.6-8.7 5.4Z"/></svg>
+          <span id="giftTgLabel">Выбрать сертификат</span>
         </a>
       </footer>
     </div>
@@ -2915,6 +3055,61 @@
     bindRuble(document.getElementById('sheet-price'));
 
     renderPriceTab('furniture');
+  
+    /* ===== Подарочные сертификаты (превью) ===== */
+    (function () {
+      const track = document.getElementById('giftTrack');
+      if (!track) return;
+      const picks = Array.from(document.querySelectorAll('[data-gift-pick]'));
+      const dots = Array.from(document.querySelectorAll('#giftDots span'));
+      const btn = document.getElementById('giftTgBtn');
+      const label = document.getElementById('giftTgLabel');
+      let chosen = '';
+      function setChosen(nom) {
+        chosen = nom;
+        picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.giftPick === nom)));
+        if (nom) {
+          label.textContent = 'Выбрать ' + nom + ' ₽';
+          btn.href = buildTgUrl('Здравствуйте! Хочу сертификат на ' + nom + ' ₽.');
+        } else {
+          label.textContent = 'Выбрать сертификат';
+          btn.href = tgBaseUrl();
+        }
+      }
+      function scrollToCard(i, smooth) {
+        const card = track.children[i];
+        if (!card) return;
+        const left = card.offsetLeft - track.children[0].offsetLeft;
+        track.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' });
+      }
+      function currentIndex() {
+        const cards = Array.from(track.children);
+        let best = 0, dist = Infinity;
+        cards.forEach((c, i) => {
+          const d = Math.abs((c.offsetLeft - cards[0].offsetLeft) - track.scrollLeft);
+          if (d < dist) { dist = d; best = i; }
+        });
+        return best;
+      }
+      picks.forEach((p, i) => p.addEventListener('click', () => { setChosen(p.dataset.giftPick); scrollToCard(i, true); }));
+      let raf = 0;
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const i = currentIndex();
+          dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+        });
+      }, { passive: true });
+      document.querySelectorAll('[data-open-gift]').forEach((b) => {
+        b.addEventListener('click', () => {
+          setChosen('');
+          track.scrollLeft = 0;
+          dots.forEach((d, k) => d.classList.toggle('is-active', k === 0));
+          openSheet('sheet-gift', b);
+        });
+      });
+      setChosen('');
+    })();
   </script>
 </body>
 </html>
