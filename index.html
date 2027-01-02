@@ -1884,14 +1884,20 @@
     }
     .gift-track::-webkit-scrollbar { display: none; }
     .gcert {
-      position: relative; flex: 0 0 84%; scroll-snap-align: start;
-      aspect-ratio: 1000 / 625;
+      position: relative; flex: 0 0 84%; scroll-snap-align: center;
+      aspect-ratio: 1000 / 625; cursor: pointer; opacity: .72;
       border-radius: 18px; border: 1px solid #35302A; overflow: hidden;
       background: radial-gradient(120% 90% at 100% 0%, rgba(232,163,61,.07) 0%, rgba(232,163,61,0) 55%), linear-gradient(160deg,#1E1B18 0%,#161412 55%,#121110 100%);
       padding: 5.2cqw 6cqw 4.4cqw; display: flex; flex-direction: column;
+      transition: opacity 180ms, border-color 180ms, box-shadow 180ms;
     }
+    @media (hover: hover) and (pointer: fine) { .gcert:hover { opacity: .92; } }
     .gcert--hero { border-color: rgba(232,163,61,.55);
       background: radial-gradient(120% 100% at 100% 0%, rgba(232,163,61,.16) 0%, rgba(232,163,61,0) 60%), linear-gradient(160deg,#221E19 0%,#181512 55%,#131210 100%); }
+    .gcert.is-selected {
+      opacity: 1; border-color: rgba(232,163,61,.85);
+      box-shadow: 0 0 0 1px rgba(232,163,61,.38), 0 10px 26px rgba(0,0,0,.35);
+    }
     .gcert-top { display: flex; align-items: flex-start; justify-content: space-between; }
     .gcert-logo { width: 25cqw; height: auto; display: block; opacity: .95; }
     .gcert-kind { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: 2.3cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 1.4cqw; }
@@ -1909,17 +1915,16 @@
     .gcert-covers { margin-top: 2.2cqw; font-size: 3.1cqw; line-height: 1.2; font-weight: 500; color: var(--text-2); }
     .gcert-foot { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,240,220,.08); padding-top: 2.2cqw; font-size: 2.3cqw; color: #8C8377; font-weight: 500; }
 
-    .gift-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
-    .gift-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: background-color 180ms, width 180ms; }
-    .gift-dots span.is-active { background: var(--accent); width: 16px; border-radius: 3px; }
-    .gift-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-    .gift-pick button {
-      min-height: 46px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--glass);
-      color: var(--text-2); font-family: var(--font-display); font-weight: 700; font-size: 14px; cursor: pointer;
-      transition: background-color 180ms, border-color 180ms, color 180ms;
+    .gift-dots { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 12px; }
+    .gift-dots button {
+      border: 0; background: transparent; padding: 10px 4px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .gift-pick button[aria-pressed="true"] { border-color: rgba(232,163,61,.7); background: var(--accent-soft); color: var(--text); }
-    .gift-pick button small { display: block; font-family: var(--font-text); font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .gift-dots button span {
+      display: block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border); transition: background-color 180ms, width 180ms;
+    }
+    .gift-dots button.is-active span { background: var(--accent); width: 18px; border-radius: 3px; }
     #sheet-gift .sheet { max-width: 440px; }
   </style>
 </head>
@@ -2362,11 +2367,10 @@
               <div class="gcert-foot"><span>Действует 6 месяцев</span><span>@ruki_ryadom</span></div>
             </article>
         </div>
-        <div class="gift-dots" id="giftDots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
-        <div class="gift-pick" role="group" aria-label="Выбрать номинал">
-          <button type="button" data-gift-pick="2 000" aria-pressed="false">2 000 ₽</button>
-          <button type="button" data-gift-pick="4 000" aria-pressed="false">4 000 ₽</button>
-          <button type="button" data-gift-pick="6 000" aria-pressed="false">6 000 ₽<small>за 5 000 ₽</small></button>
+        <div class="gift-dots" id="giftDots" role="tablist" aria-label="Выбрать сертификат">
+          <button type="button" role="tab" aria-label="Сертификат 2 000 ₽" aria-selected="false"><span></span></button>
+          <button type="button" role="tab" aria-label="Сертификат 4 000 ₽" aria-selected="false"><span></span></button>
+          <button type="button" role="tab" aria-label="Сертификат 6 000 ₽" aria-selected="true" class="is-active"><span></span></button>
         </div>
       </div>
       <footer class="sheet-footer">
@@ -3056,59 +3060,86 @@
 
     renderPriceTab('furniture');
   
-    /* ===== Подарочные сертификаты (превью) ===== */
+    /* ===== Подарочные сертификаты ===== */
     (function () {
       const track = document.getElementById('giftTrack');
       if (!track) return;
-      const picks = Array.from(document.querySelectorAll('[data-gift-pick]'));
-      const dots = Array.from(document.querySelectorAll('#giftDots span'));
+      const cards = Array.from(track.children);
+      const dots = Array.from(document.querySelectorAll('#giftDots button'));
       const btn = document.getElementById('giftTgBtn');
       const label = document.getElementById('giftTgLabel');
-      let chosen = '';
-      function setChosen(nom) {
-        chosen = nom;
-        picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.giftPick === nom)));
+      const DEFAULT_IDX = cards.length - 1; // 6 000 ₽ по умолчанию
+      let programmaticUntil = 0;
+
+      function applyActive(i) {
+        const idx = Math.max(0, Math.min(cards.length - 1, i));
+        const nom = cards[idx] ? cards[idx].dataset.nom : '';
+        cards.forEach((c, k) => {
+          c.classList.toggle('is-selected', k === idx);
+          c.setAttribute('aria-selected', String(k === idx));
+        });
+        dots.forEach((d, k) => {
+          d.classList.toggle('is-active', k === idx);
+          d.setAttribute('aria-selected', String(k === idx));
+        });
         if (nom) {
           label.textContent = 'Выбрать ' + nom + ' ₽';
           btn.href = buildTgUrl('Здравствуйте! Хочу сертификат на ' + nom + ' ₽.');
-        } else {
-          label.textContent = 'Выбрать сертификат';
-          btn.href = tgBaseUrl();
         }
       }
+
       function scrollToCard(i, smooth) {
-        const card = track.children[i];
+        const card = cards[i];
         if (!card) return;
-        const left = card.offsetLeft - track.children[0].offsetLeft;
-        track.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' });
+        const left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+        if (smooth) programmaticUntil = Date.now() + 450;
+        track.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
       }
+
+      function selectIndex(i, smooth) {
+        applyActive(i);
+        scrollToCard(i, smooth);
+      }
+
       function currentIndex() {
-        const cards = Array.from(track.children);
+        const center = track.scrollLeft + track.clientWidth / 2;
         let best = 0, dist = Infinity;
         cards.forEach((c, i) => {
-          const d = Math.abs((c.offsetLeft - cards[0].offsetLeft) - track.scrollLeft);
+          const cardCenter = c.offsetLeft + c.offsetWidth / 2;
+          const d = Math.abs(cardCenter - center);
           if (d < dist) { dist = d; best = i; }
         });
         return best;
       }
-      picks.forEach((p, i) => p.addEventListener('click', () => { setChosen(p.dataset.giftPick); scrollToCard(i, true); }));
-      let raf = 0;
-      track.addEventListener('scroll', () => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const i = currentIndex();
-          dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
-        });
-      }, { passive: true });
-      document.querySelectorAll('[data-open-gift]').forEach((b) => {
-        b.addEventListener('click', () => {
-          setChosen('');
-          track.scrollLeft = 0;
-          dots.forEach((d, k) => d.classList.toggle('is-active', k === 0));
-          openSheet('sheet-gift', b);
+
+      cards.forEach((c, i) => {
+        c.setAttribute('tabindex', '0');
+        c.addEventListener('click', () => selectIndex(i, true));
+        c.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIndex(i, true); }
         });
       });
-      setChosen('');
+      dots.forEach((d, i) => d.addEventListener('click', () => selectIndex(i, true)));
+
+      let raf = 0;
+      track.addEventListener('scroll', () => {
+        if (Date.now() < programmaticUntil) return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => applyActive(currentIndex()));
+      }, { passive: true });
+
+      document.querySelectorAll('[data-open-gift]').forEach((b) => {
+        b.addEventListener('click', () => {
+          openSheet('sheet-gift', b);
+          applyActive(DEFAULT_IDX);
+          requestAnimationFrame(() => {
+            scrollToCard(DEFAULT_IDX, false);
+            applyActive(DEFAULT_IDX);
+          });
+        });
+      });
+
+      applyActive(DEFAULT_IDX);
     })();
   </script>
 </body>
